@@ -33,7 +33,7 @@ const OrgTemplateList = ({useTemplateHelpers}) => {
       style={{
         height: "100%",
         width: "100%",
-        backgroundColor: '#1E1E1E',
+        backgroundColor: '#171717',
         flexWrap: 'wrap',
         flexDirection: 'row',
         justifyContent: "space-between"

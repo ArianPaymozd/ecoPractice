@@ -213,7 +213,7 @@ export const updateMinimumHelper = async (orgCode, app, quantity) => {
   //         <style>
   //           body {
   //             font-family: Poppins;
-  //             background: #1e1e1e;
+  //             background: #171717;
   //             padding: 48px;
   //           }
             

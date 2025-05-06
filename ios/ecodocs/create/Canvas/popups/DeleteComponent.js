@@ -48,7 +48,7 @@ const DeleteComponent = ({useCanvasHelpers}) => {
     >
       <View
         style={{
-          backgroundColor: '#1e1e1e',
+          backgroundColor: '#171717',
           width: getResponsiveWidth(358),
           height: getResponsiveHeight(294),
           paddingHorizontal: getResponsiveWidth(16),
@@ -89,7 +89,7 @@ const DeleteComponent = ({useCanvasHelpers}) => {
               alignItems: 'center',
               width: getResponsiveHeight(17),
               height: getResponsiveHeight(17),
-              backgroundColor: shownPages['show_canvas_delete'] ? '#76B1CC' : '#1E1E1E',
+              backgroundColor: shownPages['show_canvas_delete'] ? '#76B1CC' : '#171717',
               borderColor: shownPages['show_canvas_delete'] ? '#76B1CC' : "#CCCCCC",
               borderWidth: shownPages['show_canvas_delete'] ? 0 : 1.5,
               borderRadius: 2,

@@ -146,7 +146,7 @@ const PageSetup = ({useModalHelpers}) => {
                   :
                   <View 
                     style={{
-                      backgroundColor: '#1e1e1e',
+                      backgroundColor: '#171717',
                       paddingVertical: getResponsiveHeight(8),
                       paddingHorizontal: getResponsiveWidth(4),
                     }}>
@@ -177,7 +177,7 @@ const PageSetup = ({useModalHelpers}) => {
                   :
                   <View 
                     style={{
-                      backgroundColor: '#1e1e1e',
+                      backgroundColor: '#171717',
                       paddingVertical: getResponsiveHeight(4),
                       paddingHorizontal: getResponsiveWidth(8),
                     }}>
@@ -314,7 +314,7 @@ const PageSetup = ({useModalHelpers}) => {
                       </View>
                     ) : ( 
                       <View style={{padding: getResponsiveHeight(3.5)}}>
-                        <View style={{borderWidth: 3.5, borderColor: '#1e1e1e'}}>
+                        <View style={{borderWidth: 3.5, borderColor: '#171717'}}>
                           <EcoDefaultMargin />
                         </View>
                       </View>
@@ -359,7 +359,7 @@ const PageSetup = ({useModalHelpers}) => {
                         ...styles.modalText,
                         fontSize: getResponsiveHeight(14),
                         marginBottom: getResponsiveHeight(12),
-                        color: '#1e1e1e',
+                        color: '#171717',
                       }}>
                         Default
                       </Text>
@@ -392,7 +392,7 @@ const PageSetup = ({useModalHelpers}) => {
                       </View>
                     ) : ( 
                       <View style={{padding: getResponsiveHeight(3.5)}}>
-                        <View style={{borderWidth: 3.5, borderColor: '#1e1e1e'}}>
+                        <View style={{borderWidth: 3.5, borderColor: '#171717'}}>
                           <EcoNarrow />
                         </View>
                       </View>
@@ -437,7 +437,7 @@ const PageSetup = ({useModalHelpers}) => {
                         ...styles.modalText,
                         fontSize: getResponsiveHeight(14),
                         marginBottom: getResponsiveHeight(12),
-                        color: '#1e1e1e',
+                        color: '#171717',
                       }}>
                         Narrow
                       </Text>
@@ -474,7 +474,7 @@ const PageSetup = ({useModalHelpers}) => {
                       </View>
                     ) : ( 
                       <View style={{padding: getResponsiveHeight(3.5)}}>
-                        <View style={{borderWidth: 3.5, borderColor: '#1e1e1e'}}>
+                        <View style={{borderWidth: 3.5, borderColor: '#171717'}}>
                           <EcoWide />
                         </View>
                       </View>
@@ -519,7 +519,7 @@ const PageSetup = ({useModalHelpers}) => {
                         ...styles.modalText,
                         fontSize: getResponsiveHeight(14),
                         marginBottom: getResponsiveHeight(12),
-                        color: '#1e1e1e',
+                        color: '#171717',
                       }}>
                         Narrow
                       </Text>
@@ -560,7 +560,7 @@ const PageSetup = ({useModalHelpers}) => {
                       </View>
                     ) : ( 
                       <View style={{padding: getResponsiveHeight(3.5)}}>
-                        <View style={{borderWidth: 3.5, borderColor: '#1e1e1e'}}>
+                        <View style={{borderWidth: 3.5, borderColor: '#171717'}}>
                           <EcoCustom />
                         </View>
                       </View>
@@ -609,7 +609,7 @@ const PageSetup = ({useModalHelpers}) => {
                         ...styles.modalText,
                         fontSize: getResponsiveHeight(14),
                         marginBottom: getResponsiveHeight(12),
-                        color: '#1e1e1e',
+                        color: '#171717',
                       }}>
                         Custom
                       </Text>
@@ -649,7 +649,7 @@ const PageSetup = ({useModalHelpers}) => {
             style={{
               height: deviceHeight,
               width: deviceWidth,
-              backgroundColor: '#1e1e1e',
+              backgroundColor: '#171717',
               zIndex: 30,
             }}
           >
@@ -704,7 +704,7 @@ const PageSetup = ({useModalHelpers}) => {
               <View 
                 zIndex={35} 
                 style={{
-                  backgroundColor: '#2a2a2a',
+                  backgroundColor: '#282828',
                   borderTopLeftRadius: 6, 
                   borderTopRightRadius: 6,
                   paddingHorizontal: getResponsiveWidth(16),

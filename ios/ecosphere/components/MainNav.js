@@ -163,7 +163,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
 
 const styles = StyleSheet.create({
   mainNavBar: {
-    backgroundColor: '#2A2A2A',
+    backgroundColor: '#282828',
     borderTopLeftRadius: 5,
     borderTopRightRadius: 5,
     zIndex: 10,

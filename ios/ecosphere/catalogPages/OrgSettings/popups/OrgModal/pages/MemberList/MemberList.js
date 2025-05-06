@@ -103,7 +103,7 @@ const MemberList = ({ useOrgModalHelpers }) => {
   } = useOrgModalHelpers;
 
   return (
-    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 15 }}>
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#171717', zIndex: 15 }}>
       <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(90) }}>
         <SvgButton
           onPress={() => setShowMembers(false)}

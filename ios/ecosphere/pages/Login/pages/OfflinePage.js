@@ -18,7 +18,7 @@ const Offline = () => {
         left: 0,
         position: 'absolute',
         zIndex: 1000000,
-        backgroundColor: '#1e1e1e',
+        backgroundColor: '#171717',
         paddingHorizontal: getResponsiveWidth(16),
       }}
     >

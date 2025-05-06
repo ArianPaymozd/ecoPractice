@@ -1050,7 +1050,7 @@ const useModalHelpers = (useCanvasHelpers) => {
   const styles = StyleSheet.create({
     popup: {
       borderRadius: 7,
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
     },
 
     headerText: {
@@ -1120,7 +1120,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     },
 
     findReplaceBox: {
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
       borderRadius: 5,
       borderWidth: 1.35,
       borderColor: 'rgba(204,204,204,0.5)',

@@ -97,7 +97,7 @@ const TransferRequests = ({useOrgSettingshelpers}) => {
           paddingHorizontal: getResponsiveWidth(16),
           paddingVertical: getResponsiveHeight(24),
           borderRadius: 7,
-          backgroundColor: '#1E1E1E',
+          backgroundColor: '#171717',
           zIndex: 20,
         }}
       >

@@ -1449,7 +1449,7 @@ const styles = StyleSheet.create({
   datePicker: {
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    backgroundColor: '#1e1e1e',
+    backgroundColor: '#171717',
     paddingVertical: getResponsiveHeight(28),
   },
 
@@ -1520,7 +1520,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#2A2A2A',
+    backgroundColor: '#282828',
     paddingVertical: getResponsiveHeight(15),
     paddingHorizontal: getResponsiveWidth(20),
     borderRadius: 9,
@@ -1554,7 +1554,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   slideUp: {
-    backgroundColor: '#1e1e1e',
+    backgroundColor: '#171717',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     zIndex: 100,
@@ -1562,7 +1562,7 @@ const styles = StyleSheet.create({
   inputBox: {
     borderColor: 'rgba(204, 204, 204, 0.5)',
     borderRadius: 9,
-    backgroundColor: '#2a2a2a',
+    backgroundColor: '#282828',
     paddingBottom: getResponsiveHeight(15),
     paddingTop: getResponsiveHeight(15),
     paddingLeft: getResponsiveWidth(24),
@@ -1580,7 +1580,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: '#1E1E1E',
+    backgroundColor: '#171717',
     alignItems: 'center',
     justifyContent: 'center',
   },

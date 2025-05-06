@@ -106,7 +106,7 @@ const Deleting = ({ useOrgModalHelpers }) => {
     <View
       style={{
         marginTop: getResponsiveHeight(299),
-        backgroundColor: '#1E1E1E',
+        backgroundColor: '#171717',
         borderRadius: 7,
         marginHorizontal: getResponsiveWidth(16),
         paddingHorizontal: getResponsiveWidth(16),

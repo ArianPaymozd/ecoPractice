@@ -157,7 +157,7 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
             >
               <EcoSubLicense />
             </SvgButton>
-            <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}>{quantity}</Text>
+            <Text style={{ color: '#171717', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}>{quantity}</Text>
             <SvgButton
               hitSlop={{ top: getResponsiveHeight(5), bottom: getResponsiveHeight(5), left: getResponsiveHeight(10), right: getResponsiveHeight(10) }}
               onPress={() => {

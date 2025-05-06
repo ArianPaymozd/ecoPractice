@@ -89,7 +89,7 @@ const MapUI = ({useMapHelpers}) => {
               {
                 ...gridArea(844, 9, [0, 0, 844, 9]),
                 zIndex: 101,
-                backgroundColor: '#1e1e1e',
+                backgroundColor: '#171717',
               }
             : {
                 position: 'absolute',
@@ -104,6 +104,7 @@ const MapUI = ({useMapHelpers}) => {
           <View style={keyboardVisible ? { ...gridArea(844, 9, [0, 0, 844, 9]), marginTop: getResponsiveHeight(60) } : null}>
             <GooglePlacesAutocomplete
               placeholder='Search Location'
+              keepResultsAfterBlur={true}
               minLength={2}
               autoFocus={false}
               textInputProps={{
@@ -121,7 +122,7 @@ const MapUI = ({useMapHelpers}) => {
                 },
                 rightIcon:
                   keyboardVisible ?
-                    <Pressable style={{ backgroundColor: '#2a2a2a', width: getResponsiveWidth(20) }} onPress={() => setSearchValue('')}>
+                    <Pressable style={{ backgroundColor: '#282828', width: getResponsiveWidth(20) }} onPress={() => setSearchValue('')}>
                       <EcoClearAll />
                     </Pressable>
                   : null,
@@ -135,7 +136,7 @@ const MapUI = ({useMapHelpers}) => {
                   : null,
                 leftIcon:
                   keyboardVisible ?
-                    <Pressable style={{ backgroundColor: '#2a2a2a', width: getResponsiveWidth(20) }} onPress={() => Keyboard.dismiss()}>
+                    <Pressable style={{ backgroundColor: '#282828', width: getResponsiveWidth(20) }} onPress={() => Keyboard.dismiss()}>
                       <EcoBackArrow />
                     </Pressable>
                   : null,
@@ -181,7 +182,7 @@ const MapUI = ({useMapHelpers}) => {
               query={{ key: 'AIzaSyB9lzomKWxCr-zWY5HSXVkDd7RN6srZaWY' }}
               styles={{
                 row: {
-                  backgroundColor: '#1e1e1e',
+                  backgroundColor: '#171717',
                   paddingBottom: getResponsiveHeight(12),
                 },
                 description: {
@@ -191,7 +192,7 @@ const MapUI = ({useMapHelpers}) => {
                   opacity: 0,
                 },
                 textInput: {
-                  backgroundColor: '#2a2a2a',
+                  backgroundColor: '#282828',
                   color: 'white',
                   fontSize: getResponsiveHeight(14),
                   borderColor: keyboardVisible ? '#3886c7' : 'rgba(204,204,204,0.55)',
@@ -212,7 +213,7 @@ const MapUI = ({useMapHelpers}) => {
                 return (
                   <View
                     style={{
-                      backgroundColor: '#1e1e1e',
+                      backgroundColor: '#171717',
                       flex: 1,
                       height: getResponsiveHeight(56),
                       paddingVertical: getResponsiveHeight(4),
@@ -327,7 +328,7 @@ const MapUI = ({useMapHelpers}) => {
             hitSlop={getResponsiveHeight(10)}
             onPress={() => zoomToStations()}
             style={{
-              backgroundColor: '#2A2A2A',
+              backgroundColor: '#282828',
               padding: getResponsiveHeight(16),
               paddingRight: getResponsiveWidth(17),
               borderRadius: 9999,
@@ -371,7 +372,7 @@ const MapUI = ({useMapHelpers}) => {
               dispatch(replaceStationData(newStationData));
               setMoved(false);
             }}
-            style={{ backgroundColor: '#2A2A2A', padding: getResponsiveHeight(14), borderRadius: 9999, alignSelf: 'flex-end' }}
+            style={{ backgroundColor: '#282828', padding: getResponsiveHeight(14), borderRadius: 9999, alignSelf: 'flex-end' }}
           >
             <EcoUndo />
           </SvgButton>

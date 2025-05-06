@@ -276,12 +276,12 @@ const useMapHelpers = () => {
     },
 
     mapBubble: {
-      backgroundColor: '#2a2a2a',
+      backgroundColor: '#282828',
       borderRadius: 11,
     },
 
     popup: {
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
       borderTopLeftRadius: 24,
       borderTopRightRadius: 24,
     },

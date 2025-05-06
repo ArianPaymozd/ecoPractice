@@ -42,7 +42,7 @@ const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
       style={{
         height: deviceHeight,
         width: deviceWidth,
-        backgroundColor: '#1E1E1E',
+        backgroundColor: '#171717',
         paddingHorizontal: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(16),
       }}
     >

@@ -49,7 +49,7 @@ const SubmitResponse = ({useConsumeHelpers}) => {
     >
       <View
         style={{
-          backgroundColor: '#1e1e1e',
+          backgroundColor: '#171717',
           width: getResponsiveWidth(358),
           height: getResponsiveHeight(272),
           paddingHorizontal: getResponsiveWidth(16),
@@ -90,7 +90,7 @@ const SubmitResponse = ({useConsumeHelpers}) => {
               alignItems: 'center',
               width: getResponsiveHeight(17),
               height: getResponsiveHeight(17),
-              backgroundColor: shownPages['show_submit_response'] ? '#76B1CC' : '#1E1E1E',
+              backgroundColor: shownPages['show_submit_response'] ? '#76B1CC' : '#171717',
               borderColor: shownPages['show_submit_response'] ? '#76B1CC' : "#CCCCCC",
               borderWidth: shownPages['show_submit_response'] ? 0 : 1.5,
               borderRadius: 2,

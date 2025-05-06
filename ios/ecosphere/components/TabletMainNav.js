@@ -171,7 +171,7 @@ const TabletMainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
 
 const styles = StyleSheet.create({
   mainNavBar: {
-    backgroundColor: '#2A2A2A',
+    backgroundColor: '#282828',
     borderTopLeftRadius: 14,
     borderTopRightRadius: 14,
     zIndex: 10,

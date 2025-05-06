@@ -40,7 +40,7 @@ const MissingDirection = ({useUploadHelpers}) => {
         style={{
           height: getResponsiveHeight(265),
           width: getResponsiveWidth(358),
-          backgroundColor: "#1E1E1E",
+          backgroundColor: "#171717",
           borderRadius: 7,
           paddingHorizontal: getResponsiveWidth(16),
         }}

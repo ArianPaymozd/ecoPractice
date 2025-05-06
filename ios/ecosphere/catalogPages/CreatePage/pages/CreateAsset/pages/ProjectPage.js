@@ -68,7 +68,7 @@ const ProjectPage = ({useCreatePageHelpers}) => {
   return (
     <View
       style={[
-        searching && { ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 20 },
+        searching && { ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#171717', zIndex: 20 },
         !searching && { ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 20 },
       ]}
     >

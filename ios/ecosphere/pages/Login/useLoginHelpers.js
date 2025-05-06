@@ -15,7 +15,7 @@ import useInfoHelpers from '../../../useFetchHelpers';
 import { useDispatch } from 'react-redux';
 import { openJoinOrg, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
 import { replaceInviteOrgCode, replaceInviteOrgName } from '../../../slices/orgDataSlice';
-import { editUserEmail, replaceAuthState, replaceFirstName, replaceLastName, replaceProfilePicture } from '../../../slices/globalDataSlice';
+import { editUserEmail, replaceAuthState, replaceEvents, replaceFirstName, replaceLastName, replaceProfilePicture } from '../../../slices/globalDataSlice';
 import { replaceUser, replaceUserModel } from '../../LocalData/sphereSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
@@ -209,6 +209,16 @@ const useLoginHelpers = () => {
         await fillOrgInfo(userEmail);
         await fillPermissionInfo(userEmail);
         await fillRoleInfo(authData.user.lastOrg);
+        const eventData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/events/get`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ orgCode: authData.user.lastOrg }),
+        });
+        const events = await eventData.json();
+        dispatch(replaceEvents(events));
         if (authData.user.profilePicture) dispatch(replaceProfilePicture(authData.user.profilePicture));
         dispatch(replaceAuthState(authData.auth));
         if (false) {

@@ -15,7 +15,7 @@ const RenderApp = () => {
           position: 'absolute',
           top: 0,
           left: 0,
-          backgroundColor: '#1E1E1E',
+          backgroundColor: '#171717',
         }}
       >
         <Ecosphere />
@@ -29,7 +29,7 @@ const RenderApp = () => {
             top: 0,
             left: 0,
             zIndex: 1,
-            backgroundColor: '#1E1E1E',
+            backgroundColor: '#171717',
           }}
         >
           <Ecosnap />
@@ -44,7 +44,7 @@ const RenderApp = () => {
             top: 0,
             left: 0,
             zIndex: 1,
-            backgroundColor: '#1E1E1E',
+            backgroundColor: '#171717',
           }}
         >
           <Ecodocs />

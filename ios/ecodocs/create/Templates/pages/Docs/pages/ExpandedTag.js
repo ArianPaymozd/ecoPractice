@@ -57,7 +57,7 @@ const ExpandedTag = ({useDocsHelpers}) => {
         left: 0,
         width: deviceWidth,
         height: deviceHeight,
-        backgroundColor: "#1E1E1E",
+        backgroundColor: "#171717",
         zIndex: 5,
       }}
     >

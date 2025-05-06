@@ -18,6 +18,7 @@ import { replaceImagesModel, replaceStationsModel } from './ecosnap/LocalData/sn
 import { replaceElementsModel, replaceFormsModel, replaceMostUsedTagsModel, replaceSurveyElementsModel, replaceSurveysModel, replaceTagsModel, replaceVersionsModel } from './ecodocs/LocalData/docsSlice';
 import { getStationsController } from './ecosnap/LocalData/controllers/stationController';
 
+
 const GlobalContext = React.createContext();
 
 export function useUniversalState() {
@@ -69,6 +70,7 @@ export function ContextProvider({ children }) {
   const transferRequests = useSelector(selectTransferRequests)
   const forms = useSelector(selectForms)
   const surveys = useSelector(selectSurveys)
+  const notifications = useSelector(selectNotifications)
 
   const org = useSelector(selectOrg)
   const roles = useSelector(selectRoles)
@@ -206,7 +208,7 @@ export function ContextProvider({ children }) {
 
     // Format the date and time as needed
     const formattedDate = `${month}/${day}/${year}`;
-    const formattedTime = `${hours > 12 ? hours - 12 : hours}:${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds} ${hours >= 12 ? 'PM' : 'AM'}`;
+    const formattedTime = `${hours === 0 ? 12 : hours > 12 ? hours - 12 : hours}:${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds} ${hours >= 12 ? 'PM' : 'AM'}`;
 
     // Return formatted date and time
     return { date: formattedDate, time: formattedTime };
@@ -794,6 +796,7 @@ const useKeyboard = (respond = true) => {
         getResponsiveTabletWidth,
         fillLocalData,
         syncLocalData,
+        notifications,
       }}
     >
       {children}

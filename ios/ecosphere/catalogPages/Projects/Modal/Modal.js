@@ -159,7 +159,7 @@ const Modal = ({useCatalogHelpers}) => {
                   <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
                     {isConnected &&
                       <EcoStarOpen
-                        fill={selected && selected.favorite === true ? '#fdcc0d' : '#1e1e1e'}
+                        fill={selected && selected.favorite === true ? '#fdcc0d' : '#171717'}
                         stroke={selected && selected.favorite === true ? '#fdcc0d' : '#c4c4c4'}
                       />
                     }

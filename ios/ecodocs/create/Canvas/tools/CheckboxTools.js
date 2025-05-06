@@ -101,7 +101,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 			{!editingCheckbox ? 
 				<View style={{
 					position: "absolute",
-					backgroundColor: '#1e1e1e',
+					backgroundColor: '#171717',
 					width: '100%',
 					height: getResponsiveHeight(198),
 					bottom: 0,
@@ -242,7 +242,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 								}
                 <View
                   style={{
-                    backgroundColor: '#1e1e1e',
+                    backgroundColor: '#171717',
                     marginBottom: getResponsiveHeight(110),
                   }}
                 />
@@ -258,7 +258,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
           bottom: getResponsiveHeight(91),
           height: getResponsiveHeight(40),
           width: getResponsiveWidth(40),
-          backgroundColor: "#2A2A2A",
+          backgroundColor: "#282828",
           borderRadius: 50,
           justifyContent: "center",
           alignItems: "center",
@@ -274,7 +274,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
           left: 0,
           width: getResponsiveWidth(390),
           height: getResponsiveHeight(75),
-          backgroundColor: "#2A2A2A",
+          backgroundColor: "#282828",
           zIndex: 20,
           paddingTop: getResponsiveHeight(20),
         }}
@@ -353,7 +353,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
             left: 0,
             width: getResponsiveWidth(390),
             height: getResponsiveHeight(190),
-            backgroundColor: "#2A2A2A",
+            backgroundColor: "#282828",
             zIndex: 20,
             paddingTop: getResponsiveHeight(20),
             paddingHorizontal: getResponsiveWidth(16),
@@ -516,7 +516,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
             style={{
               height: getResponsiveHeight(480),
               width: deviceWidth,
-              backgroundColor: "#1E1E1E",
+              backgroundColor: "#171717",
               paddingHorizontal: getResponsiveWidth(16),
               paddingTop: getResponsiveHeight(20),
             }}

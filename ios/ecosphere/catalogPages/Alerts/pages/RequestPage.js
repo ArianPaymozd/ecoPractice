@@ -7,6 +7,9 @@ import IncomingRequests from '../lists/IncomingRequests';
 import PendingRequests from '../lists/PendingRequests';
 import Withdrawing from '../popups/Withdrawing';
 import Clearing from '../popups/Clearing';
+import EcoBack from '../../../assets/icons/EcoBack.svg';
+import SvgButton from '../../../../ecoUI/SvgButton';
+
 
 
 const RequestPage = ({useAlertHelpers}) => {
@@ -24,6 +27,8 @@ const RequestPage = ({useAlertHelpers}) => {
     clearing, setClearing,
     withdrawing,
     requestState, setRequestState,
+    showRequests, setShowRequests,
+    requests,
   } = useAlertHelpers
 
 
@@ -33,6 +38,8 @@ const RequestPage = ({useAlertHelpers}) => {
       <View
         style={{
           ...gridArea(844, 9, [0, 0, 844, 9]),
+          zIndex: 15,
+          backgroundColor: '#171717',
         }}
       >
         <View
@@ -45,18 +52,34 @@ const RequestPage = ({useAlertHelpers}) => {
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'space-between',
-              marginTop: getResponsiveHeight(68),
+              marginTop: getResponsiveHeight(48),
             }}
           >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(20),
-                fontFamily: 'Poppins-SemiBold',
-                color: '#F1F1F1',
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+            }}>
+            <SvgButton 
+              onPress={() => {
+                setShowRequests(false);
               }}
             >
-              Alerts
+              <EcoBack 
+                height={getResponsiveHeight(16)}
+                width={getResponsiveWidth(10)}
+              />
+            </SvgButton>
+            <Text
+              style={{
+                fontSize: getResponsiveHeight(17),
+                fontFamily: 'Poppins-SemiBold',
+                color: '#F1F1F1',
+                marginLeft: getResponsiveWidth(12),
+              }}
+            >
+              Requests
             </Text>
+            </View>
 
             <TouchableOpacity
               hitSlop={getResponsiveHeight(10)}
@@ -76,7 +99,7 @@ const RequestPage = ({useAlertHelpers}) => {
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'space-around',
-              marginTop: getResponsiveHeight(44),
+              marginTop: getResponsiveHeight(32),
             }}
           >
             <TouchableOpacity
@@ -122,7 +145,7 @@ const RequestPage = ({useAlertHelpers}) => {
         </View>
         <ScrollView
           style={{
-            marginTop: getResponsiveHeight(38),
+            marginTop: getResponsiveHeight(16),
             height: getResponsiveHeight(518),
           }}
         >

@@ -43,7 +43,7 @@ const DocDelete = ({ useArchiveHelpers }) => {
       <View
         style={{
           marginTop: getResponsiveHeight(299),
-          backgroundColor: '#1E1E1E',
+          backgroundColor: '#171717',
           borderRadius: 7,
           paddingHorizontal: getResponsiveWidth(16),
           paddingVertical: getResponsiveHeight(24),

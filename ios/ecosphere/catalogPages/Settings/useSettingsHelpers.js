@@ -585,12 +585,12 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     slideUp: {
       borderTopLeftRadius: 24,
       borderTopRightRadius: 24,
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
     },
 
     popup: {
       borderRadius: 7,
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
     },
 
     redPopup: {

@@ -428,13 +428,13 @@ const useOrgModalHelpers = (toggler) => {
     appText: {
       fontSize: getResponsiveHeight(16),
       fontFamily: 'Poppins-SemiBold',
-      color: '#1e1e1e',
+      color: '#171717',
     },
 
     popup: {
       borderRadius: 7,
       borderWidth: 2,
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
       paddingVertical: getResponsiveHeight(32),
       paddingHorizontal: getResponsiveWidth(20),
     },
@@ -526,7 +526,7 @@ const useOrgModalHelpers = (toggler) => {
       borderRadius: 7,
       paddingVertical: getResponsiveHeight(24),
       paddingHorizontal: getResponsiveWidth(16),
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
     },
 
     headerText: {
@@ -562,7 +562,7 @@ const useOrgModalHelpers = (toggler) => {
     inputBox: {
       borderColor: 'rgba(204, 204, 204, 0.55)',
       borderWidth: 0.5,
-      backgroundColor: '#2a2a2a',
+      backgroundColor: '#282828',
       borderRadius: 9,
       width: '99%',
       paddingVertical: getResponsiveHeight(15),
@@ -587,7 +587,7 @@ const useOrgModalHelpers = (toggler) => {
     },
     popup: {
       borderRadius: 7,
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
     },
 
     redPopup: {
@@ -618,13 +618,13 @@ const useOrgModalHelpers = (toggler) => {
     appText: {
       fontSize: 16,
       fontFamily: 'Poppins-SemiBold',
-      color: '#1e1e1e',
+      color: '#171717',
     },
 
     popup: {
       borderRadius: 7,
       borderWidth: 2,
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
       paddingVertical: 32,
       paddingHorizontal: 20,
     },

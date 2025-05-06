@@ -75,7 +75,7 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
       style={{
         height: deviceHeight,
         width: deviceWidth,
-        backgroundColor: "#1E1E1E",
+        backgroundColor: "#171717",
         zIndex: 10,
         position: "absolute",
       }}

@@ -703,7 +703,7 @@ const useProjectHelpers = () => {
       fontFamily: 'Poppins-SemiBold',
     },
     appName: {
-      color: '#1e1e1e',
+      color: '#171717',
       fontSize: getResponsiveHeight(16),
       fontFamily: 'Poppins-SemiBold',
     },
@@ -789,7 +789,7 @@ const useProjectHelpers = () => {
       borderWidth: 1,
     },
     backgroundC: {
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
     },
     appNameText: {
       color: '#cccccc',

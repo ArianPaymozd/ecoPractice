@@ -27,7 +27,7 @@ const Upload = ({useModalHelpers}) => {
             left: 0,
             justifyContent: 'center',
             alignItems: 'center',
-            backgroundColor: '#1E1E1E',
+            backgroundColor: '#171717',
             zIndex: 30,
           }}
         >

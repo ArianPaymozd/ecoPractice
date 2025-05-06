@@ -79,7 +79,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 				position: 'absolute',
 				top: 0,
 				left: 0,
-				backgroundColor: '#1E1E1E',
+				backgroundColor: '#171717',
 				zIndex: 30,
 			}}
 		>
@@ -241,7 +241,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 
 			{isStatic ? (
 				<View style={{
-					backgroundColor: '#1e1e1e',
+					backgroundColor: '#171717',
 					borderTopRightRadius: 10,
 					borderTopLeftRadius: 10,
 					paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
@@ -258,7 +258,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 			)
 			: (
 				<View style={{
-					backgroundColor: '#1e1e1e',
+					backgroundColor: '#171717',
 					borderTopRightRadius: 10,
 					borderTopLeftRadius: 10,
 					paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),

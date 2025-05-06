@@ -57,7 +57,7 @@ const FindAndReplace = ({ useModalHelpers, setShowModal, useCanvasHelpers }) => 
         marginTop: getResponsiveHeight(76),
         paddingHorizontal: getResponsiveWidth(16),
         zIndex: 25,
-        backgroundColor: '#1E1E1E',
+        backgroundColor: '#171717',
         height: getResponsiveHeight(100),
       }}>
         <SvgButton
@@ -74,7 +74,7 @@ const FindAndReplace = ({ useModalHelpers, setShowModal, useCanvasHelpers }) => 
         position: 'absolute',
         bottom: selected && selected?.elementType === "text" ? 75 : 0,
         paddingHorizontal: getResponsiveWidth(16),
-        backgroundColor: '#1E1E1E',
+        backgroundColor: '#171717',
         width: deviceWidth,
       }, heightStyle]}>
         <View style={{
