@@ -86,7 +86,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 
   return (
     <>
-			<View>
+			{/* <View>
 				<View style={{
 					flexDirection: 'row',
 					alignItems: 'center',
@@ -350,7 +350,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 						null
 					}
 				</View>
-			</View>
+			</View> */}
 
 			<View>
 				<View style={{
