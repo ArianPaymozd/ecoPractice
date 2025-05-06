@@ -72,7 +72,7 @@ const Changing = ({useUploadHelpers}) => {
 									color={'#cf6679'}
 									onPress={() => {
                     clearPhotos();
-                    nextUploadState === 'projects' ? setUploadProjectID('') : setUploadState(nextUploadState);
+                    //nextUploadState === 'projects' ? setUploadProjectID('') : setUploadState(nextUploadState);
                     setChanging(false);
                   }}
 								/>

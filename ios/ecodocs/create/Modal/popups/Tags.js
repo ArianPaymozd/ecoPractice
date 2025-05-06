@@ -7,6 +7,7 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Keyboard,
 } from "react-native"
 import { useUniversalState } from "../../../../Context"
 // import { ScrollView } from 'react-native-gesture-handler';
@@ -87,7 +88,7 @@ const Tags = ({useModalHelpers}) => {
 
           <TouchableOpacity
             hitSlop={getResponsiveHeight(10)}
-            onPress={() => setShowClearTagsPopup(true)}>
+            onPress={() => {Keyboard.dismiss(); setShowClearTagsPopup(true);}}>
             <Text
               style={{
                 fontSize: getResponsiveWidth(16),

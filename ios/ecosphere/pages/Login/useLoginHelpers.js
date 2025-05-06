@@ -272,7 +272,7 @@ const useLoginHelpers = () => {
     if (sentData.ok) {
       setSent(true);
     } else {
-      dispatch(replacePopupMsg({ message: `Error: Invalid Email`, success: false }));
+      dispatch(replacePopupMsg({ message: `Email does not exist.`, success: false }));
       dispatch(triggerPopupMsgClear());
     }
   };
