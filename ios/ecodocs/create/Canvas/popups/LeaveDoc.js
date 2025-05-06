@@ -50,7 +50,7 @@ import {
       >
         <View
           style={{
-            backgroundColor: '#1e1e1e',
+            backgroundColor: '#171717',
             width: getResponsiveWidth(358),
             // height: getResponsiveHeight(294),
             paddingHorizontal: getResponsiveWidth(16),

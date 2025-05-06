@@ -117,7 +117,7 @@ const RefreshContainer = ({ children, onRefresh }) => {
                 top: 0,
                 left: 0,
                 position: 'absolute',
-                backgroundColor: '#1E1E1E',
+                backgroundColor: '#171717',
               },
               animatedStyles,
             ]}

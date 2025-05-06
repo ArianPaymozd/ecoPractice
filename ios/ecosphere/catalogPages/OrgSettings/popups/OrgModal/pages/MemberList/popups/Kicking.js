@@ -109,7 +109,7 @@ const Kicking = ({ useOrgModalHelpers }) => {
     >
       <View
         style={{
-          backgroundColor: '#1e1e1e',
+          backgroundColor: '#171717',
           borderRadius: 7,
           paddingHorizontal: getResponsiveWidth(16),
           paddingVertical: getResponsiveHeight(24),

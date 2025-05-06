@@ -48,7 +48,7 @@ const JoinOrg = () => {
       <View
         style={{
           ...gridArea(844, 9, [298, 1, 545, 8]),
-          backgroundColor: '#1e1e1e',
+          backgroundColor: '#171717',
           borderRadius: 7,
           paddingVertical: getResponsiveHeight(24),
           paddingHorizontal: getResponsiveWidth(16),

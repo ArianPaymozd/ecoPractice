@@ -14,7 +14,7 @@ import DCCalendar from '../../../assets/icons/DCCalendar.svg';
 import DataCenterExpanded from './DataCenterExpanded';
 import DataCenterCalendar from './DataCenterCalendar';
 import SvgButton from '../../../../ecoUI/SvgButton';
-import { replaceInviteSearch, replaceFilteredGuests, openFocus, closeFocus, replaceEventTitle, replaceEventAllDay, replaceEventDateStart, replaceEventDateEnd, replaceEventTimeStart, replaceEventTimeEnd, replaceEventReminder, replaceEventRecur, replaceEventGuests, replaceEventDescription, replaceEventLocation, replaceEventColor, } from '../../../slices/projectRenderSlice';
+import { replaceInviteSearch, replaceFilteredGuests, openFocus, closeFocus, replaceEventTitle, replaceEventAllDay, replaceEventDateStart, replaceEventDateEnd, replaceEventTimeStart, replaceEventTimeEnd, replaceEventReminder, replaceEventGuests, replaceEventDescription, replaceEventLocation, replaceEventColor, } from '../../../slices/projectRenderSlice';
 
 
 
@@ -42,7 +42,6 @@ const Invite = ({useAlertHelpers}) => {
 		eventLocation,
 		eventDescription,
 		eventGuests,
-		eventRecur,
 		eventReminder,
 		eventTimeStart,
 		eventTimeEnd,
@@ -50,7 +49,6 @@ const Invite = ({useAlertHelpers}) => {
 		eventDateEnd,
 		eventAllDay,
 		eventColor,
-		events,
 		inviteSearch,
 		filteredGuests,
 		isFocused,
@@ -69,8 +67,8 @@ const Invite = ({useAlertHelpers}) => {
     <View style={{
 			width: deviceWidth,
 			height: deviceHeight,
-			backgroundColor: '#1e1e1e',
-			zIndex: 20,
+			backgroundColor: '#171717',
+			zIndex: 30,
 			position: 'absolute',
 			paddingHorizontal: getResponsiveWidth(16),
 		}}>
@@ -98,7 +96,7 @@ const Invite = ({useAlertHelpers}) => {
 			<View style={{
 				borderWidth: 1,
 				borderColor: isFocused ? '#3886C7' : '#5d5d5d',
-				borderRadius: 4,
+				borderRadius: 3,
 				paddingVertical: getResponsiveHeight(8),
 				marginTop: getResponsiveHeight(12),
 				flexDirection: 'row',
@@ -162,6 +160,14 @@ const Invite = ({useAlertHelpers}) => {
 							marginTop: getResponsiveHeight(8),
 						}}>
 							{filteredGuests.map((guest, index) => {
+								if (!guest.name) return '';
+
+								const parts = guest.name.trim().split(/\s+/);
+								const firstNameInitial = parts[0]?.charAt(0) || '';
+								const lastNameInitial = parts.length > 1 ? parts[parts.length - 1].charAt(0) : '';
+							
+								const initials = (firstNameInitial + lastNameInitial).toUpperCase();
+							
 								return (
 									<View
 										key={index}
@@ -196,11 +202,18 @@ const Invite = ({useAlertHelpers}) => {
 												alignItems: 'center',
 												justifyContent: 'center',
 											}}>
-												<EcoCameraModeAlbum 
+												{/* <EcoCameraModeAlbum 
 													width={getResponsiveWidth(14)}
 													height={getResponsiveHeight(14)}
 													stroke={'#cccccc'}
-												/>
+												/> */}
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Medium',
+													color: '#f1f1f1',
+												}}>
+													{initials}
+												</Text>
 											</View>
 										}
 										<Text style={{

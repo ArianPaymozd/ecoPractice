@@ -2,14 +2,19 @@ import * as Linking from 'expo-linking';
 import { useGlobalState } from '../../Context';
 import { checkOrg, checkToken } from '../../helpers/fetchHelpers';
 import { useEffect } from 'react';
+import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useUniversalState } from '../../../Context';
 import useInfoHelpers from '../../../useFetchHelpers';
 import { openJoinOrg } from '../../../slices/globalValuesSlice';
 import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole } from '../../../slices/orgDataSlice';
 import { useDispatch } from 'react-redux';
-import { editUserEmail, replaceAuthState, replaceFirstName, replaceLastName, replaceProfilePicture } from '../../../slices/globalDataSlice';
+import { editUserEmail, replaceAuthState, replaceEvents, replaceFirstName, replaceLastName, replaceProfilePicture } from '../../../slices/globalDataSlice';
 import { replaceUser, replaceUserModel } from '../../LocalData/sphereSlice';
+
+
+const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
+const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
 
 
 const useLoadingScreenHelpers = () => {
@@ -111,6 +116,18 @@ const useLoadingScreenHelpers = () => {
           dispatch(replaceInviteRole(parseInt(r)));
           dispatch(openJoinOrg());
         }
+        const eventData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/get`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ 
+            orgCode: matchToken.user.lastOrg 
+          }),
+        });
+        const events = await eventData.json();
+        dispatch(replaceEvents(events));
         dispatch(editUserEmail(matchToken.userEmail));
         dispatch(replaceFirstName(matchToken.user.firstName));
         dispatch(replaceLastName(matchToken.user.lastName));

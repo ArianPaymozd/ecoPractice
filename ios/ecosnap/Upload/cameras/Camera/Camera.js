@@ -295,7 +295,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 padding: getResponsiveHeight(4),
                 borderRadius: 50,
                 borderWidth: 2.25,
-                borderColor: '#1e1e1e',
+                borderColor: '#171717',
                 width: '100%',
                 height: '100%',
               }}

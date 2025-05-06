@@ -142,7 +142,7 @@ const Page = ({useCanvasHelpers}) => {
 						style={{
 							flexDirection: 'row',
 							alignItems: 'center',
-							backgroundColor: '#2A2A2A',
+							backgroundColor: '#282828',
 							height: getResponsiveTabletHeight(90),
 							width: getResponsiveTabletWidth(396),
 							justifyContent: 'space-evenly',
@@ -233,7 +233,7 @@ const Page = ({useCanvasHelpers}) => {
 				top: 0,
 				left: 0,
 				zIndex: showCanvasContent ? -1 : 3,
-				backgroundColor: '#1E1E1E',
+				backgroundColor: '#171717',
 				paddingHorizontal: getResponsiveWidth(16),
 				paddingTop: getResponsiveHeight(30),
 			}}
@@ -343,7 +343,7 @@ const Page = ({useCanvasHelpers}) => {
 						style={{
 							flexDirection: 'row',
 							alignItems: 'center',
-							backgroundColor: '#2A2A2A',
+							backgroundColor: '#282828',
 							borderRadius: 9,
 							height: getResponsiveHeight(69),
 							width: getResponsiveWidth(222),

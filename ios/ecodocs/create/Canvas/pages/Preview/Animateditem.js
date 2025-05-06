@@ -288,7 +288,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
         }}>
           <Text style={{
             fontSize: getResponsiveHeight(13),
-            color: '#1e1e1e',
+            color: '#171717',
             fontFamily: 'Inter-Regular',
             marginRight: getResponsiveWidth(8),
           }}>

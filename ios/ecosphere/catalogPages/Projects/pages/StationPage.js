@@ -108,7 +108,7 @@ const StationPage = ({useProjectHelpers}) => {
   const dispatch = useDispatch();
 
   return (
-    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 7, backgroundColor: '#1e1e1e' }}>
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 7, backgroundColor: '#171717' }}>
       {!searching &&
         <View style={{ 
           marginTop: isTablet ? getResponsiveTabletHeight(60) : getResponsiveHeight(72),

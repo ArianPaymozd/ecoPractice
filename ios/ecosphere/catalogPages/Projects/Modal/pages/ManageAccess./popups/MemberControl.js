@@ -131,7 +131,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
             style={{
               height: getResponsiveHeight(16),
               width: getResponsiveWidth(28),
-              backgroundColor: selectedMember[`${modalProjectID}_merge`] ? '#7da632' : '#1E1E1E',
+              backgroundColor: selectedMember[`${modalProjectID}_merge`] ? '#7da632' : '#171717',
               borderWidth: selectedMember[`${modalProjectID}_merge`] ? 0 : 2,
               borderColor: '#F1F1F1',
               borderRadius: 25,
@@ -144,7 +144,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               style={{
                 height: getResponsiveHeight(8),
                 width: getResponsiveWidth(8),
-                backgroundColor: selectedMember[`${modalProjectID}_merge`] ? '#F1F1F1' : '#1E1E1E',
+                backgroundColor: selectedMember[`${modalProjectID}_merge`] ? '#F1F1F1' : '#171717',
                 borderWidth: 2,
                 borderColor: '#F1F1F1',
                 borderRadius: 25,
@@ -187,7 +187,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
             style={{
               height: getResponsiveHeight(16),
               width: getResponsiveWidth(28),
-              backgroundColor: selectedMember[`${modalProjectID}_create`] ? '#7da632' : '#1E1E1E',
+              backgroundColor: selectedMember[`${modalProjectID}_create`] ? '#7da632' : '#171717',
               borderWidth: selectedMember[`${modalProjectID}_create`] ? 0 : 2,
               borderColor: '#F1F1F1',
               borderRadius: 25,
@@ -200,7 +200,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               style={{
                 height: getResponsiveHeight(8),
                 width: getResponsiveWidth(8),
-                backgroundColor: selectedMember[`${modalProjectID}_create`] ? '#F1F1F1' : '#1E1E1E',
+                backgroundColor: selectedMember[`${modalProjectID}_create`] ? '#F1F1F1' : '#171717',
                 borderWidth: 2,
                 borderColor: '#F1F1F1',
                 borderRadius: 25,
@@ -244,7 +244,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
             style={{
               height: getResponsiveHeight(16),
               width: getResponsiveWidth(28),
-              backgroundColor: selectedMember[`${modalProjectID}_edit`] ? '#7da632' : '#1E1E1E',
+              backgroundColor: selectedMember[`${modalProjectID}_edit`] ? '#7da632' : '#171717',
               borderWidth: selectedMember[`${modalProjectID}_edit`] ? 0 : 2,
               borderColor: '#F1F1F1',
               borderRadius: 25,
@@ -257,7 +257,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               style={{
                 height: getResponsiveHeight(8),
                 width: getResponsiveWidth(8),
-                backgroundColor: selectedMember[`${modalProjectID}_edit`] ? '#F1F1F1' : '#1E1E1E',
+                backgroundColor: selectedMember[`${modalProjectID}_edit`] ? '#F1F1F1' : '#171717',
                 borderWidth: 2,
                 borderColor: '#F1F1F1',
                 borderRadius: 25,
@@ -307,7 +307,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               style={{
                 height: getResponsiveHeight(16),
                 width: getResponsiveWidth(28),
-                backgroundColor: '#1E1E1E',
+                backgroundColor: '#171717',
                 borderWidth: 1.5,
                 borderColor: '#afafaf',
                 borderRadius: 25,
@@ -320,7 +320,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
                 style={{
                   height: getResponsiveHeight(8),
                   width: getResponsiveWidth(8),
-                  backgroundColor: '#1E1E1E',
+                  backgroundColor: '#171717',
                   borderWidth: 1.5,
                   borderColor: '#afafaf',
                   borderRadius: 25,
@@ -336,7 +336,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               style={{
                 height: getResponsiveHeight(16),
                 width: getResponsiveWidth(28),
-                backgroundColor: selectedMember[`${modalProjectID}_delete`] ? '#7da632' : '#1E1E1E',
+                backgroundColor: selectedMember[`${modalProjectID}_delete`] ? '#7da632' : '#171717',
                 borderWidth: selectedMember[`${modalProjectID}_delete`] ? 0 : 2,
                 borderColor: '#F1F1F1',
                 borderRadius: 25,
@@ -349,7 +349,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
                 style={{
                   height: getResponsiveHeight(8),
                   width: getResponsiveWidth(8),
-                  backgroundColor: selectedMember[`${modalProjectID}_delete`] ? '#f1f1f1' : '#1E1E1E',
+                  backgroundColor: selectedMember[`${modalProjectID}_delete`] ? '#f1f1f1' : '#171717',
                   borderWidth: 2,
                   borderColor: '#F1F1F1',
                   borderRadius: 25,
@@ -402,7 +402,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               style={{
                 height: getResponsiveHeight(16),
                 width: getResponsiveWidth(28),
-                backgroundColor: '#1E1E1E',
+                backgroundColor: '#171717',
                 borderWidth: 1.5,
                 borderColor: '#afafaf',
                 borderRadius: 25,
@@ -415,7 +415,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
                 style={{
                   height: getResponsiveHeight(8),
                   width: getResponsiveWidth(8),
-                  backgroundColor: '#1E1E1E',
+                  backgroundColor: '#171717',
                   borderWidth: 1.5,
                   borderColor: '#afafaf',
                   borderRadius: 25,
@@ -427,7 +427,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               style={{
                 height: getResponsiveHeight(16),
                 width: getResponsiveWidth(28),
-                backgroundColor: selectedMember[`${modalProjectID}_export`] ? '#7da632' : '#1E1E1E',
+                backgroundColor: selectedMember[`${modalProjectID}_export`] ? '#7da632' : '#171717',
                 borderWidth: selectedMember[`${modalProjectID}_export`] ? 0 : 2,
                 borderColor: '#F1F1F1',
                 borderRadius: 25,
@@ -440,7 +440,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
                 style={{
                   height: getResponsiveHeight(8),
                   width: getResponsiveWidth(8),
-                  backgroundColor: selectedMember[`${modalProjectID}_export`] ? '#f1f1f1' : '#1E1E1E',
+                  backgroundColor: selectedMember[`${modalProjectID}_export`] ? '#f1f1f1' : '#171717',
                   borderWidth: 2,
                   borderColor: '#F1F1F1',
                   borderRadius: 25,

@@ -37,7 +37,7 @@ const PreviewPage = ({useAlertHelpers}) => {
     <View
       style={{
         ...gridArea(844, 9, [0, 0, 844, 9]),
-        backgroundColor: '#1E1E1E',
+        backgroundColor: '#171717',
         zIndex: 15,
       }}
     >

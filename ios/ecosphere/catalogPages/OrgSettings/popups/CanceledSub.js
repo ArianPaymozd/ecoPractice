@@ -99,7 +99,7 @@ const CanceledSub = ({useOrgSettingshelpers}) => {
       />
       <View
         style={{
-          backgroundColor: '#1E1E1E',
+          backgroundColor: '#171717',
           ...gridArea(844, 9, [289, 1, 556, 8]),
           borderRadius: 7,
           paddingVertical: getResponsiveHeight(24),

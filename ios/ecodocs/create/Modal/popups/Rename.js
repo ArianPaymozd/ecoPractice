@@ -53,7 +53,7 @@ const Rename = ({useModalHelpers}) => {
     >
       <View
         style={{
-          backgroundColor: '#1e1e1e',
+          backgroundColor: '#171717',
           borderRadius: 7, 
           width: getResponsiveWidth(358),
           paddingHorizontal: getResponsiveWidth(16),

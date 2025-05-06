@@ -13,6 +13,7 @@ const PendingRequests = ({useAlertHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
+    userEmail,
   } = useUniversalState();
 
   const {
@@ -29,7 +30,7 @@ const PendingRequests = ({useAlertHelpers}) => {
 
   return (
     <>
-      {requests.map((request) => {
+      {requests.filter(i => i.userEmail === userEmail).map((request) => {
         return (
           <View
             style={{

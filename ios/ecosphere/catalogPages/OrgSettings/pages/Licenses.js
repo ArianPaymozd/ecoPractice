@@ -104,7 +104,7 @@ const Licenses = ({ useOrgSettingshelpers }) => {
       left: 0,
       width: deviceWidth,
       height: deviceHeight,
-      backgroundColor: '#1e1e1e', 
+      backgroundColor: '#171717', 
       zIndex: 5 
     }}>
       <View style={{

@@ -571,7 +571,7 @@ const styles = StyleSheet.create({
 
   popup: {
     borderRadius: 7,
-    backgroundColor: '#1e1e1e',
+    backgroundColor: '#171717',
   },
 
   headerText: {
@@ -602,7 +602,7 @@ const styles = StyleSheet.create({
   inputBox: {
     borderColor: 'rgba(204, 204, 204, 0.55)',
     borderWidth: 0.5,
-    backgroundColor: '#2a2a2a',
+    backgroundColor: '#282828',
     borderRadius: 9,
     width: '99%',
   },

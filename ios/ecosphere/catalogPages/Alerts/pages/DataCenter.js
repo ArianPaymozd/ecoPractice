@@ -28,15 +28,17 @@ const DataCenter = ({useAlertHelpers}) => {
 	const {
 		showDCDrag, setShowDCDrag,
 		showDCCalendar, setShowDCCalendar,
+		schedule,
   } = useAlertHelpers
 
 	const dispatch = useDispatch();
 
   return (
+		
     <View style={{
 			width: deviceWidth,
 			height: deviceHeight,
-			backgroundColor: '#1e1e1e',
+			backgroundColor: '#171717',
 			zIndex: 10,
 			position: 'absolute',
 		}}>
@@ -54,20 +56,20 @@ const DataCenter = ({useAlertHelpers}) => {
 				}}>
 					Data Center
 				</Text>
-				<SvgButton onPress={() =>
+				{/* <SvgButton onPress={() =>
 					setShowDCDrag(!showDCDrag)
 				}
 				hitSlop={getResponsiveHeight(10)}
 				>
 					<EcoExpand />
-				</SvgButton>
+				</SvgButton> */}
 			</View>
 			<View style={{
-				marginTop: getResponsiveHeight(24),
+				marginTop: getResponsiveHeight(32),
 			}}>
 				<ScrollView style={{
 					width: deviceWidth,
-					height: getResponsiveHeight(700)
+					height: getResponsiveHeight(640)
 				}}>
 					<Pressable>
 						{ !showDCDrag && <DataCenterExpanded useAlertHelpers={useAlertHelpers} /> }

@@ -31,7 +31,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
   
   // STATE VALUES
   const [paths, setPaths] = useState([])
-  const [drawColor, setDrawColor] = useState("#2A2A2A")
+  const [drawColor, setDrawColor] = useState("#282828")
   const [drawWidth, setDrawWidth] = useState(4)
   const [actionState, setActionState] = useState(0)
   const [selectedClipArt, setSelectedClipArt] = useState(null)

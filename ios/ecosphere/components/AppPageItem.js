@@ -38,7 +38,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
 
   const styles = StyleSheet.create({
     appName: {
-      color: '#1e1e1e',
+      color: '#171717',
       fontFamily: 'Poppins-SemiBold',
     },
     addAssetButton: {

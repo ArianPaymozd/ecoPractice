@@ -28,7 +28,7 @@ const DimentionAdjusters = ({useDrawHelpers}) => {
           left: "50%",
           height: getResponsiveHeight(24),
           width: 2,
-          backgroundColor: "#1E1E1E",
+          backgroundColor: "#171717",
           zIndex: 0,
           transform: [{translateX: -1}]
         }}

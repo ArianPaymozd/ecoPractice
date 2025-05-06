@@ -765,14 +765,14 @@ const useCreatePageHelpers = () => {
     inputBox: {
       borderColor: 'rgba(204, 204, 204, 0.6)',
       borderRadius: 9,
-      backgroundColor: '#2a2a2a',
+      backgroundColor: '#282828',
       paddingBottom: getResponsiveHeight(15),
       paddingTop: getResponsiveHeight(15),
       paddingLeft: getResponsiveWidth(24),
       borderWidth: 1.15,
     },
     slideUp: {
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
       borderTopLeftRadius: 24,
       borderTopRightRadius: 24,
       zIndex: 100,

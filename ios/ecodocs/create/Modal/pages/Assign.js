@@ -62,7 +62,7 @@ const Assign = ({useModalHelpers}) => {
         left: 0,
         // justifyContent: 'center',
         // alignItems: 'center',
-        backgroundColor: '#1E1E1E',
+        backgroundColor: '#171717',
         zIndex: 30,
       }}
     >
@@ -263,7 +263,7 @@ const Assign = ({useModalHelpers}) => {
               selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveTabletHeight(16) }}
               monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveTabletHeight(17) }}
               yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveTabletHeight(17) }}
-              todayBackgroundColor='#1e1e1e'
+              todayBackgroundColor='#171717'
               todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveTabletHeight(16) }}
               height={420}
               width={420}
@@ -306,7 +306,7 @@ const Assign = ({useModalHelpers}) => {
               selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}
               monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}
               yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}
-              todayBackgroundColor='#1e1e1e'
+              todayBackgroundColor='#171717'
               todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}
           />
           <View

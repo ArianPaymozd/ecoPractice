@@ -62,7 +62,7 @@ const ManageAccess = ({ toggler }) => {
 
 
   return (
-    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 15, backgroundColor: '#1E1E1E' }}>
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 15, backgroundColor: '#171717' }}>
       <View
         style={{
           flexDirection: 'row',

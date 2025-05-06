@@ -382,7 +382,6 @@ const SurveyList = ({useProjectHelpers}) => {
               }
               </View>
             <View>
-            {console.log('surveyyy', survey)}
             <View>
               <View style={{
                 alignItems: 'center',

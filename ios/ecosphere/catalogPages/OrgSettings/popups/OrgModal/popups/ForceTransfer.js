@@ -112,7 +112,7 @@ const ForceTransfer = ({ useOrgModalHelpers }) => {
     >
       <View
         style={{
-          backgroundColor: '#1E1E1E',
+          backgroundColor: '#171717',
           borderRadius: 7,
           paddingVertical: getResponsiveHeight(24),
           paddingHorizontal: getResponsiveWidth(16),

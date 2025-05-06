@@ -80,7 +80,7 @@ const NewAssign = ({useModalHelpers}) => {
 			position: 'absolute',
 			top: 0,
 			left: 0,
-			backgroundColor: '#1E1E1E',
+			backgroundColor: '#171717',
 			zIndex: 30,
 			paddingHorizontal: getResponsiveWidth(16),
 		}}>

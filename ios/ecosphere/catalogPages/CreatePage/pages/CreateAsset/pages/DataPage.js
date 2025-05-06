@@ -50,7 +50,7 @@ const DataPage = ({useCreatePageHelpers}) => {
 			style={{
 				width: deviceWidth,
 				height: deviceHeight,
-				backgroundColor: '#1e1e1e',
+				backgroundColor: '#171717',
 				paddingHorizontal: getResponsiveWidth(16),
 				zIndex: 100,
 			}}

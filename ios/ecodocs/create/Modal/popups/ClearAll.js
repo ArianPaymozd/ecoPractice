@@ -47,7 +47,7 @@ const ClearAll = ({useModalHelpers}) => {
     >
       <View
         style={{
-          backgroundColor: '#1e1e1e',
+          backgroundColor: '#171717',
           width: getResponsiveWidth(358),
           paddingHorizontal: getResponsiveWidth(16),
           paddingVertical: getResponsiveHeight(24),

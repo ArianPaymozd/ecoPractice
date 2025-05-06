@@ -47,7 +47,7 @@ const ColorPickerSlideup = ({useDrawHelpers}) => {
         style={{
           width: deviceWidth,
           height: getResponsiveHeight(376),
-          backgroundColor: "#2A2A2A",
+          backgroundColor: "#282828",
           borderTopLeftRadius: 10,
           borderTopRightRadius: 10,
         }}
@@ -58,7 +58,7 @@ const ColorPickerSlideup = ({useDrawHelpers}) => {
         style={{
           height: getResponsiveHeight(27),
           width: getResponsiveHeight(27),
-          backgroundColor: "#2A2A2A",
+          backgroundColor: "#282828",
           marginLeft: getResponsiveWidth(300),
           position: "absolute",
           top: getResponsiveHeight(30),
@@ -100,7 +100,7 @@ const ColorPickerSlideup = ({useDrawHelpers}) => {
         style={{
           height: getResponsiveHeight(235),
           width: getResponsiveWidth(236),
-          backgroundColor: "#2A2A2A",
+          backgroundColor: "#282828",
           position: "absolute",
           top: getResponsiveHeight(97),
           left: getResponsiveWidth(40),
@@ -126,7 +126,7 @@ const ColorPickerSlideup = ({useDrawHelpers}) => {
         style={{
           height: getResponsiveHeight(230),
           width: getResponsiveWidth(44),
-          backgroundColor: "#2A2A2A",
+          backgroundColor: "#282828",
           position: "absolute",
           top: getResponsiveHeight(-135),
           left: getResponsiveWidth(316),
