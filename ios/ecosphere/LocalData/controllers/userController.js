@@ -1,4 +1,5 @@
-import { findOneAndUpdate, findOne } from '../methods.js';
+
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from 'react-redux';
 import { replaceUser } from '../sphereSlice.js';

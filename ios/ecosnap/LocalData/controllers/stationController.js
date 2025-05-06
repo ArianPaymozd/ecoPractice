@@ -1,13 +1,13 @@
 import store from '../../../store.js';
-import { deleteOne, findOneAndUpdate, insert } from '../methods.js';
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 import { archiveStationImages, assignUnsortedImages, deleteProjectImages, deleteStationImages, getArchivedImages, getProjectImagesHelper, getStationImagesHelper, restoreStationImages, updateImageStationName } from './imageController.js';
 
 // add new project to user object
 
-export async function addNewStation(req) {
-  const {projectID, projectName, creator, stationName, stationID, numDirections, oneOff} = req.body
+export async function addNewStationController(req) {
+  const {projectID, projectName, creator, stationName, stationID, numDirections, oneOff} = req
   const stationLength = await find('Stations', { projectID: projectID })
-  const stationNumber = stationLength.filter(i => i.archived !== true).length + 1
+  const stationNumber = stationLength === null ? 1 : stationLength.filter(i => i.archived !== true).length + 1
   const newStation = {
     projectID: projectID === undefined || projectID === null || !projectID.length ? `unsorted` : projectID,
     projectName: projectName,
@@ -22,12 +22,12 @@ export async function addNewStation(req) {
     numDirections: numDirections,
     oneOff: oneOff && oneOff !== undefined ? oneOff : false
   }
-  const newStations = insert("Stations", newStation)
+  const newStations = await insert("Stations", newStation)
   store.dispatch({type: 'snap/replaceStationsModel', payload: newStations})
   return newStations
 }
 
-export const assignUnsortedStation = async (req) => {
+export const assignUnsortedStationController = async (req) => {
   const {projectID, stationID, projectName} = req
   const newStations = await findOneAndUpdate(
     "Stations",
@@ -38,7 +38,7 @@ export const assignUnsortedStation = async (req) => {
   await assignUnsortedImages(stationID, projectID, projectName)
 }
 
-export async function getStations(req) {
+export async function getStationsController(req) {
   const {projectID} = req
   const stations = await find('Stations', { projectID: projectID });
   const images = await getProjectImagesHelper(projectID)
@@ -55,7 +55,7 @@ export async function getStation(req) {
   return {station: station, images: images}
 }
 
-export const getProjectThumbnails = async (req) => {
+export const getProjectThumbnailsController = async (req) => {
   const {projectID} = req
   const stations = await find(
     "Stations",
@@ -77,7 +77,7 @@ export const getProjectThumbnails = async (req) => {
 }
 
 
-export async function relocateStation(req) {
+export async function relocateStationController(req) {
   const {lat, lng, stationID} = req
   const newStations = await findOneAndUpdate(
     "Stations",
@@ -89,7 +89,7 @@ export async function relocateStation(req) {
 }
 
 
-export async function favoriteStation(req) {
+export async function favoriteStationController(req) {
   const newStations = await findOneAndUpdate(
     "Stations",
     { stationID: req.stationID },
@@ -100,8 +100,9 @@ export async function favoriteStation(req) {
 }
 
 
-export async function renameStation(req) {
+export async function renameStationController(req) {
   const newStations = await findOneAndUpdate(
+    "Stations",
     { stationID: req.stationID },
     { stationName: req.newName  }
   );
@@ -114,18 +115,19 @@ export async function renameStation(req) {
 
 // delete the project from the database.
 
-export async function archiveStation(req) {
+export async function archiveStationController(req) {
   const newStations = await findOneAndUpdate(
     "Stations",
     { stationID: req.stationID },
     { archived: true, archivedAt: Date.now() / 1000  }
   );
+  console.log("ARCHIVESTATION", newStations.find(i => i.stationID === req.stationID))
   store.dispatch({type: 'snap/replaceStationsModel', payload: newStations})
   await archiveStationImages(req.stationID)
   return newStations
 }
 
-export const restoreStation = async (req) => {
+export const restoreStationController = async (req) => {
   const newStations = await findOneAndUpdate(
     "Stations",
     { stationID: req.stationID },
@@ -135,7 +137,7 @@ export const restoreStation = async (req) => {
   await restoreStationImages(req.stationID)
 }
 
-export const markManualStation = async (req) => {
+export const markManualStationController = async (req) => {
   const newStations = await findOneAndUpdate(
     "Stations",
     { stationID: req.stationID },
@@ -155,18 +157,18 @@ export const deleteStationHelper = async (stationID) => {
 }
 
 
-export async function deleteStation(req) {
+export async function deleteStationController(req) {
   const newStations = await deleteStationHelper(req.stationID)
   return newStations
 }
 
-export const deleteProjectStations = async (req) => {
+export const deleteProjectStationsController = async (req) => {
   const newStations = await deleteMany('Stations', {projectID: req.projectID})
   store.dispatch({type: 'snap/replaceStationsModel', payload: newStations})
   await deleteProjectImages(req.projectID)
 }
 
-export const deleteOrgStations = async (req) => {
+export const deleteOrgStationsController = async (req) => {
   const {projects} = req
   for (const projectID of projects) {
     const newStations = await deleteMany(
@@ -178,7 +180,7 @@ export const deleteOrgStations = async (req) => {
   }
 }
 
-export const getAllArchivedItems = async (req) => {
+export const getAllArchivedItemsController = async (req) => {
   let stationsRes = []
   let imagesRes = []
   for (const projectID of req.projects) {
@@ -187,8 +189,8 @@ export const getAllArchivedItems = async (req) => {
       { projectID: projectID, archived: true }
     );
     const images = await getArchivedImages(projectID)
-    stationsRes = [...stationsRes, ...stations]
-    imagesRes = [...imagesRes, ...images]
+    if (stations) stationsRes = [...stationsRes, ...stations]
+    if (images) imagesRes = [...imagesRes, ...images]
   }
   return {images: imagesRes, stations: stationsRes}
 }

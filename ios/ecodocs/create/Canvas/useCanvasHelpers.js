@@ -15,6 +15,7 @@ import { replaceDocID, replaceDocUserState, replaceForms, replaceProjectID } fro
 import Config from "../../../Config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ScreenWidth } from "@rneui/base";
+import { getProjectThumbnailsController } from "../../../ecosnap/LocalData/controllers/stationController";
 
 const useCanvasHelpers = (useCreateHelpers) => {
 
@@ -310,7 +311,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height: isTablet ? getResponsiveTabletHeight(75) : 100,
       width: isTablet ? getResponsiveTabletWidth(142.5) : 190,
       rotation: 0,
-      image: null,
       elementName: "Image"
     },
     multiLineText: {
@@ -2200,34 +2200,39 @@ const useCanvasHelpers = (useCreateHelpers) => {
   // HANDLERS
 
   const handleGetStationThumbnails = async () => {
-    const data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/thumbnails`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        projectID: docInfo.projectID,
-      }),
-    });
-
-    const thumbnails = await data.json();
+    // const data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/thumbnails`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify({
+    //     projectID: docInfo.projectID,
+    //   }),
+    // });
+    // const thumbnails = await data.json();
+    const thumbnails = await getProjectThumbnailsController({
+      projectID: docInfo.projectID,
+    })
     setStationThumbnails(thumbnails);
   }
 
   const handleGetStationImages = async (stationID) => {
-    const data = await fetch(`${Config.ECOSNAP_SERVER}/api/image/get-station`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        stationID: stationID,
-      }),
-    });
+    // const data = await fetch(`${Config.ECOSNAP_SERVER}/api/image/get-station`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify({
+    //     stationID: stationID,
+    //   }),
+    // });
 
-    const images = await data.json();
+    // const images = await data.json();
+    const images = await getStationImagesController({
+      stationID: stationID,
+    })
     setStationImages(images);
   }
 
@@ -2687,6 +2692,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
           await updateELementImage(image.element, image.image)
         }
         const {template, elements} = await getTemplate(docInfo.formID)
+        console.log("ELEMENTS AFTER SAVE", elements)
         const versions = await getVersions(docInfo.formID)
         //doc['lastModified'] = Date.now()/1000
         dispatch(replaceVersions(versions))

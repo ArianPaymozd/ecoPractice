@@ -333,27 +333,27 @@ const useSettingsHelpers = () => {
         firstName: newFirstName,
         lastName: newLastName,
       })
-      const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update`, {
-        method: 'POST',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          userEmail: userEmail,
-          firstName: newFirstName,
-          lastName: newLastName,
-        }),
-      });
+      // const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update`, {
+      //   method: 'POST',
+      //   headers: {
+      //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      //     'Content-Type': 'application/json',
+      //   },
+      //   body: JSON.stringify({
+      //     userEmail: userEmail,
+      //     firstName: newFirstName,
+      //     lastName: newLastName,
+      //   }),
+      // });
 
-      if (!data.ok) {
-        dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-        dispatch(triggerPopupMsgClear());
-        throw new Error('Network response was not ok');
-      } else {
+      // if (!data.ok) {
+      //   dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
+      //   dispatch(triggerPopupMsgClear());
+      //   throw new Error('Network response was not ok');
+      // } else {
         dispatch(replacePopupMsg({ message: 'Your changes have been saved!', success: true }));
         dispatch(triggerPopupMsgClear());
-      }
+      // }
     } catch (error) {
       console.log('Network response was not ok');
     }

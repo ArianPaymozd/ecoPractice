@@ -1,9 +1,11 @@
 
 import { addUserToProjectHelper } from './permissionsControllers.js';
-import { deleteOne, find, findOne, findOneAndUpdate, insert } from '../methods.js';
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import store from '../../../store.js';
 import { replaceProjectsModel } from '../sphereSlice.js';
+import { deleteOrgStationsController, deleteProjectStationsController } from '../../../ecosnap/LocalData/controllers/stationController.js';
+import { deleteAllFormsController } from '../../../ecodocs/LocalData/controllers/formControllers.js';
 
 
 
@@ -14,9 +16,11 @@ export async function addNewProject(req) {
   req.projObj.orgCode = req.orgCode;
   const newProjects = await insert("Projects", req.projObj)
   store.dispatch({type: 'sphere/replaceProjectsModel', payload: newProjects})
-  const user = JSON.parse(await AsyncStorage.getItem('User'))
+  const Roles = JSON.parse(await AsyncStorage.getItem('Roles'))
+  for (const user of Roles) {
+    await addUserToProjectHelper(user.email, newProjectID, user.role, user.email === req.creatorEmail)
+  }
   
-  await addUserToProjectHelper(user.email, newProjectID, user.role, user.email === req.creatorEmail)
   
   return newProjectID
 }
@@ -87,7 +91,6 @@ export async function archiveProjectController(req) {
 
 // delete the project from the database.
 export const deleteProjectController = async (req) => {
-  const Projects = JSON.parse(await AsyncStorage.getItem('Projects'))
   const project = await deleteOne(
     "Projects",
     { projectID: req.projectID },
@@ -122,6 +125,7 @@ export const deleteProjectController = async (req) => {
   //   },
   //   body: JSON.stringify({projects: [projectID]})
   // })
+  await deleteProjectStationsController({projectID: req.projectID})
   // await fetch(`${process.env.NODE_ECODOCS_SERVER}/forms/delete-all`, {
   //   method: 'POST',
   //   headers: {
@@ -130,6 +134,7 @@ export const deleteProjectController = async (req) => {
   //   },
   //   body: JSON.stringify({projects: projectID})
   // })
+  await deleteAllFormsController({projectID: req.projectID})
   return project;
 }
 

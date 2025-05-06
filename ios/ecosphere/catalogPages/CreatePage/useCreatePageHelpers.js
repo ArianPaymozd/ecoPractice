@@ -23,6 +23,7 @@ import { useDispatch } from 'react-redux';
 import { replaceAppState, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
 import { replacePermissions } from '../../../slices/permissionsSlice';
 import { replaceFiltered, replaceProjectID, replaceProjects, replaceStationID } from '../../../slices/globalDataSlice';
+import { addNewStationController } from '../../../ecosnap/LocalData/controllers/stationController';
 
 
 const useCreatePageHelpers = () => {
@@ -488,34 +489,34 @@ const useCreatePageHelpers = () => {
 
         break;
       case 'ecosnap':
-        try {
-          if (!isConnected) {
-            dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-            dispatch(triggerPopupMsgClear());
-            const newStation = {
-              stationName: `Untitled ${num} Photo(s)`,
-              stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
-              projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
-              name: `${firstName} ${lastName}`,
-              projectID: selectedProjectID,
-              numDirections: num,
-            };
-            const action = {
-              action: 'create-station',
-              uploadProjectID: selectedProjectID,
-              station: newStation,
-            };
-            const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
-            actionArray.push(action);
-            const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
-            curData.assets[selectedProjectID] = {
-              stations: [...curData.assets[selectedProjectID].stations, newStation],
-              images: [...curData.assets[selectedProjectID].images],
-            };
-            await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
-            await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-            await getProjectStations(selectedProjectID);
-          } else {
+        // try {
+          // if (!isConnected) {
+          //   dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
+          //   dispatch(triggerPopupMsgClear());
+          //   const newStation = {
+          //     stationName: `Untitled ${num} Photo(s)`,
+          //     stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+          //     projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
+          //     name: `${firstName} ${lastName}`,
+          //     projectID: selectedProjectID,
+          //     numDirections: num,
+          //   };
+          //   const action = {
+          //     action: 'create-station',
+          //     uploadProjectID: selectedProjectID,
+          //     station: newStation,
+          //   };
+          //   const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+          //   actionArray.push(action);
+          //   const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+          //   curData.assets[selectedProjectID] = {
+          //     stations: [...curData.assets[selectedProjectID].stations, newStation],
+          //     images: [...curData.assets[selectedProjectID].images],
+          //   };
+          //   await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+          //   await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+          //   await getProjectStations(selectedProjectID);
+          // } else {
             const newStationID = await handleCreateStation(
               `Untitled ${num} Photo(s)`,
               selectedProjectID,
@@ -532,12 +533,12 @@ const useCreatePageHelpers = () => {
             dispatch(replaceAppState(1))
             // dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
             // dispatch(triggerPopupMsgClear());
-          }
-        } catch (error) {
-          console.log(error);
-          dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-          dispatch(triggerPopupMsgClear());
-        }
+          // }
+        // } catch (error) {
+        //   console.log(error);
+        //   dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
+        //   dispatch(triggerPopupMsgClear());
+        // }
         break;
       case 'ecodocs':
         try {
@@ -585,22 +586,31 @@ const useCreatePageHelpers = () => {
         await getProjectStations(selectedProjectID);
       } else {
         const id = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
-        await fetch(`${Config.ECOSNAP_SERVER}/api/station/create`, {
-          method: 'POST',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            stationName: `Untitled One-off Photo`,
-            projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
-            creator: `${firstName} ${lastName}`,
-            projectID: selectedProjectID,
-            stationID: id,
-            numDirections: 1,
-            oneOff: true,
-          }),
-        });
+        // await fetch(`${Config.ECOSNAP_SERVER}/api/station/create`, {
+        //   method: 'POST',
+        //   headers: {
+        //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        //     'Content-Type': 'application/json',
+        //   },
+        //   body: JSON.stringify({
+        //     stationName: `Untitled One-off Photo`,
+        //     projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
+        //     creator: `${firstName} ${lastName}`,
+        //     projectID: selectedProjectID,
+        //     stationID: id,
+        //     numDirections: 1,
+        //     oneOff: true,
+        //   }),
+        // });
+        await addNewStationController({
+          stationName: `Untitled One-off Photo`,
+          projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
+          creator: `${firstName} ${lastName}`,
+          projectID: selectedProjectID,
+          stationID: id,
+          numDirections: 1,
+          oneOff: true,
+        })
         await updateStations(selectedProjectID)
         dispatch(replaceProjectID(selectedProjectID))
         dispatch(replaceStationID(id));

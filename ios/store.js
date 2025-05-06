@@ -10,6 +10,7 @@ import devtoolsEnhancer from 'redux-devtools-expo-dev-plugin'
 import snapDataSlice from './ecosnap/slices/snapDataSlice'
 import sphereSlice from './ecosphere/LocalData/sphereSlice'
 import snapSlice from './ecosnap/LocalData/snapSlice'
+import docsSlice from './ecodocs/LocalData/docsSlice'
 
 export default configureStore({
   reducer: {
@@ -23,7 +24,12 @@ export default configureStore({
     snapData: snapDataSlice,
     sphere: sphereSlice,
     snap: snapSlice,
+    docs: docsSlice,
   },
+  middleware: (getDefaultMiddleware) => 
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }),
   devTools: false,
   enhancers: (getDefaultEnhancers) => 
     getDefaultEnhancers().concat(devtoolsEnhancer({trace: true})),

@@ -1,5 +1,5 @@
 import store from '../../../store';
-import { find, insert } from '../methods';
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 
 
 export async function addNewFolderController(req) {

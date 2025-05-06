@@ -5,6 +5,11 @@ import Config from '../../Config';
 import { find } from '../LocalData/methods';
 import { addNewFolderController, getFoldersController } from '../LocalData/controllers/folderControler';
 import { addNewProject, archiveProjectController, favoriteProjectController, getProjectsController, moveProjectController, updateProject } from '../LocalData/controllers/projectController';
+import { addNewStationController, archiveStationController, favoriteStationController, getStationsController, renameStationController } from '../../ecosnap/LocalData/controllers/stationController';
+import { getProjectUser } from '../LocalData/controllers/permissionsControllers';
+import { updateProfilePictureController } from '../LocalData/controllers/userController';
+import { updateOrgLogo } from '../LocalData/controllers/orgController';
+import { getFormsController } from '../../ecodocs/LocalData/controllers/formControllers';
 const REACT_APP_ECOSCAN_SERVER = Config.ECOSCAN_SERVER;
 const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
 const REACT_APP_ECODOCS_SERVER = Config.ECODOCS_SERVER;
@@ -140,39 +145,47 @@ export const createAA = async (falsyAAObject, projectID) => {
 };
 
 export const createStation = async (projectID, id = "", name, projectName, creator, numDirections) => {
-  const stationIDData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/create`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      stationName: name,
-      projectName: projectName,
-      creator: creator,
-      projectID: projectID,
-      stationID: id,
-      numDirections: numDirections,
-    }),
-  });
-  const stationID = await stationIDData.json();
+  // const stationIDData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/create`, {
+  //   method: 'POST',
+  //   headers: {
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //     'Content-Type': 'application/json',
+  //   },
+  //   body: JSON.stringify({
+  //     stationName: name,
+  //     projectName: projectName,
+  //     creator: creator,
+  //     projectID: projectID,
+  //     stationID: id,
+  //     numDirections: numDirections,
+  //   }),
+  // });
+  // const stationID = await stationIDData.json();
+  const stationID = await addNewStationController({
+    stationName: name,
+    projectName: projectName,
+    creator: creator,
+    projectID: projectID,
+    stationID: id,
+    numDirections: numDirections,
+  })
   return stationID;
 };
 
 // DELETE
 
 export const deleteProject = async (projectID) => {
-  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/archive`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      projectID: projectID,
-      status: true,
-    }),
-  });
+  // await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/archive`, {
+  //   method: 'POST',
+  //   headers: {
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //     'Content-Type': 'application/json',
+  //   },
+  //   body: JSON.stringify({
+  //     projectID: projectID,
+  //     status: true,
+  //   }),
+  // });
   await archiveProjectController({
     projectID: projectID,
     status: true,
@@ -193,16 +206,19 @@ export const deleteAA = async (aaID) => {
 };
 
 export const deleteStation = async (stationID) => {
-  await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/archive`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      stationID: stationID,
-    }),
-  });
+  // await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/archive`, {
+  //   method: 'POST',
+  //   headers: {
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //     'Content-Type': 'application/json',
+  //   },
+  //   body: JSON.stringify({
+  //     stationID: stationID,
+  //   }),
+  // });
+  await archiveStationController({
+    stationID: stationID,
+  })
 };
 
 // READ
@@ -226,15 +242,16 @@ export const getProjects = async (orgCode) => {
 };
 
 export const getPermissions = async (userEmail) => {
-  const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-user`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ userEmail: userEmail }),
-  });
-  const permissions = await permissionsData.json();
+  // const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-user`, {
+  //   method: 'POST',
+  //   headers: {
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //     'Content-Type': 'application/json',
+  //   },
+  //   body: JSON.stringify({ userEmail: userEmail }),
+  // });
+  // const permissions = await permissionsData.json();
+  const permissions = await getProjectUser({email: userEmail});
   return permissions
 }
 
@@ -255,17 +272,18 @@ export const getAAs = async (projectID) => {
 
 export const getStations = async (projectID) => {
   try {
-    const stationData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/get-stations`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        projectID: projectID,
-      }),
-    });
-    const stations = await stationData.json();
+    // const stationData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/get-stations`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify({
+    //     projectID: projectID,
+    //   }),
+    // });
+    // const stations = await stationData.json();
+    const stations = await getStationsController({projectID: projectID});
     return stations;
   } catch (error) {
     console.log(error);
@@ -273,17 +291,20 @@ export const getStations = async (projectID) => {
 };
 
 export const getDocs = async (orgCode) => {
-  const formsData = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get`, {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-    },
-    body: JSON.stringify({
-      orgCode: orgCode,
-    }),
-  });
-  const forms = await formsData.json();
+  // const formsData = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get`, {
+  //   method: 'POST',
+  //   headers: {
+  //     'content-type': 'application/json',
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //   },
+  //   body: JSON.stringify({
+  //     orgCode: orgCode,
+  //   }),
+  // });
+  // const forms = await formsData.json();
+  const forms = getFormsController({
+    orgCode: orgCode,
+  })
   return forms;
   // return []
 };
@@ -308,26 +329,26 @@ export const editAA = async (aaID, aaName) => {
 
 export const editStation = async (stationID, stationName, setPopupMsgState, setClearPopupState) => {
   try {
-    const data = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/rename`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        stationID: stationID,
-        newName: stationName,
-      }),
-    });
+    // await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/rename`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     stationID: stationID,
+    //     newName: stationName,
+    //   }),
+    // });
 
-    if (!data.ok) {
-      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
-      setClearPopupState();
-      throw new Error('Network response was not ok');
-    } else {
-      setPopupMsgState({ message: 'Your asset has been updated.', success: true });
-      setClearPopupState();
-    }
+    await renameStationController({
+      stationID: stationID,
+      newName: stationName,
+    })
+
+    setPopupMsgState({ message: 'Your asset has been updated.', success: true });
+    setClearPopupState();
+  
   } catch (error) {
     console.log('Network response was not ok');
   }
@@ -439,17 +460,17 @@ export const signUpUserFetch = async (credentials) => {
 // FAVORITE
 
 export const favoriteProject = async (projectID, status) => {
-  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/favorite`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      projectID: projectID,
-      status: status,
-    }),
-  });
+  // await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/favorite`, {
+  //   method: 'POST',
+  //   headers: {
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //     'Content-Type': 'application/json',
+  //   },
+  //   body: JSON.stringify({
+  //     projectID: projectID,
+  //     status: status,
+  //   }),
+  // });
   await favoriteProjectController({
     projectID: projectID,
     status: status,
@@ -470,31 +491,35 @@ export const favoriteAA = async (aaID, status) => {
   });
 };
 export const favoriteStation = async (stationID, status) => {
-  await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/favorite`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      stationID: stationID,
-      favorite: status,
-    }),
-  });
+  // await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/favorite`, {
+  //   method: 'POST',
+  //   headers: {
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //     'Content-Type': 'application/json',
+  //   },
+  //   body: JSON.stringify({
+  //     stationID: stationID,
+  //     favorite: status,
+  //   }),
+  // });
+  await favoriteStationController({
+    stationID: stationID,
+    favorite: status,
+  })
 };
 
 export const moveProject = async (projectID, folder) => {
-  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/move`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      projectID: projectID,
-      folder: folder,
-    }),
-  });
+  // await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/move`, {
+  //   method: 'POST',
+  //   headers: {
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //     'Content-Type': 'application/json',
+  //   },
+  //   body: JSON.stringify({
+  //     projectID: projectID,
+  //     folder: folder,
+  //   }),
+  // });
   await moveProjectController({
     projectID: projectID,
     folder: folder,
@@ -503,30 +528,24 @@ export const moveProject = async (projectID, folder) => {
 
 export const createFolder = async (orgCode, folder, setPopupMsgState, setClearPopupState) => {
   try {
-    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/folder`, {
-      method: 'PUT',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        folder: folder,
-      }),
-    });
+    // const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/folder`, {
+    //   method: 'PUT',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     orgCode: orgCode,
+    //     folder: folder,
+    //   }),
+    // });
     await addNewFolderController({
       orgCode: orgCode,
       folder: folder,
     });
 
-    if (!data.ok) {
-      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
-      setClearPopupState(true);
-      throw new Error('Network response was not ok');
-    } else {
-      setPopupMsgState({ message: `${folder} has been created.`, success: true });
-      setClearPopupState(true);
-    }
+    setPopupMsgState({ message: `${folder} has been created.`, success: true });
+    setClearPopupState(true);
   } catch (error) {
     console.log('Network response was not ok');
   }
@@ -550,59 +569,69 @@ export const getFolders = async (orgCode) => {
 
 export const updateProfilePicture = async (userEmail, image, fileName) => {
   
-  let localUri = image.uri;
-  let filename = localUri.split('/').pop();
+  // let localUri = image.uri;
+  // let filename = localUri.split('/').pop();
 
-  // Infer the type of the image
-  let match = /\.(\w+)$/.exec(filename);
-  let type = match ? `image/${match[1]}` : image;
+  // // Infer the type of the image
+  // let match = /\.(\w+)$/.exec(filename);
+  // let type = match ? `image/${match[1]}` : image;
 
-  // Prepare the formData
-  let formData = new FormData();
-  formData.append('image', { uri: localUri, name: filename, type });
-  formData.append(
-    'data',
-    JSON.stringify({
-      userEmail: userEmail,
-      fileName: filename,
-    })
-  );
-  const imageLinkData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/profile-picture`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-    },
-    body: formData,
-  });
-  const imageLink = await imageLinkData.json();
-  return imageLink;
+  // // Prepare the formData
+  // let formData = new FormData();
+  // formData.append('image', { uri: localUri, name: filename, type });
+  // formData.append(
+  //   'data',
+  //   JSON.stringify({
+  //     userEmail: userEmail,
+  //     fileName: filename,
+  //   })
+  // );
+  // const imageLinkData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/profile-picture`, {
+  //   method: 'POST',
+  //   headers: {
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //   },
+  //   body: formData,
+  // });
+  // const imageLink = await imageLinkData.json();
+  await updateProfilePictureController({
+    userEmail: userEmail,
+    fileName: fileName,
+    image: image,
+  })
+  return image;
 };
 
 export const updateLogo = async (orgCode, image) => {
   let localUri = image.uri;
   let filename = localUri.split('/').pop();
 
-  // Infer the type of the image
-  let match = /\.(\w+)$/.exec(filename);
-  let type = match ? `image/${match[1]}` : image;
+  // // Infer the type of the image
+  // let match = /\.(\w+)$/.exec(filename);
+  // let type = match ? `image/${match[1]}` : image;
 
-  // Prepare the formData
-  let formData = new FormData();
-  formData.append('image', { uri: localUri, name: filename, type });
-  formData.append(
-    'data',
-    JSON.stringify({
-      orgCode: orgCode,
-      fileName: filename,
-    })
-  );
-  const imageLinkData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/logo`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-    },
-    body: formData,
-  });
-  const imageLink = await imageLinkData.json();
-  return imageLink;
+  // // Prepare the formData
+  // let formData = new FormData();
+  // formData.append('image', { uri: localUri, name: filename, type });
+  // formData.append(
+  //   'data',
+  //   JSON.stringify({
+  //     orgCode: orgCode,
+  //     fileName: filename,
+  //   })
+  // );
+  // const imageLinkData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/logo`, {
+  //   method: 'POST',
+  //   headers: {
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //   },
+  //   body: formData,
+  // });
+  // const imageLink = await imageLinkData.json();
+  await updateOrgLogo({
+    orgCode: orgCode,
+    fileName: filename,
+    image: image,
+  })
+  return image;
 };

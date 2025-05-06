@@ -1,5 +1,5 @@
 import store from "../../../store"
-import { deleteMany, find, findOneAndUpdate, insert, updateMany } from "../methods"
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 
 // update the project information based on id
 export const getStationImagesHelper = async (stationID) => {
@@ -7,7 +7,7 @@ export const getStationImagesHelper = async (stationID) => {
   return images
 }
 
-export const getStationImages = async (req) => {
+export const getStationImagesController = async (req) => {
   const images = await getStationImagesHelper(req.stationID)
   return images
 }
@@ -18,10 +18,10 @@ export const getProjectImagesHelper = async (projectID) => {
   return images
 }
 
-export async function uploadPhotoSet(req) {
+export async function uploadPhotoSetController(req) {
   const {images} = req
   for (const image of images) {
-    const newImages = insert("Images", image)
+    const newImages = await insert("Images", image)
     store.dispatch({type: 'snap/replaceImagesModel', payload: newImages})
   }
 }
@@ -36,8 +36,8 @@ export const updateImageStationName = async (stationID, stationName) => {
 }
 
 
-export async function updateImage(req) {
-  const {stationID, date, dir, image} = JSON.parse(req.data)
+export async function updateImageController(req) {
+  const {stationID, date, dir, image} = req
   const newImages = await findOneAndUpdate(
     "Images",
     { stationID: stationID, date: date, dir: dir },
@@ -48,8 +48,8 @@ export async function updateImage(req) {
 }
 
 
-export async function updateCaption(req) {
-  const {stationID, date, dir, caption} = req.body
+export async function updateCaptionController(req) {
+  const {stationID, date, dir, caption} = req
   const newImages = await findOneAndUpdate(
     "Images",
     { stationID: stationID, date: date, dir: dir},
@@ -89,7 +89,7 @@ export const assignUnsortedImages = async (stationID, projectID, projectName) =>
     const newImages = await updateMany(
       "Images",
       { stationID: stationID, dir: image.dir, date: image.date },
-      { projectID: projectID, projectName: projectName, imageLink: url },
+      { projectID: projectID, projectName: projectName },
     )
     store.dispatch({type: 'snap/replaceImagesModel', payload: newImages})
   }
@@ -123,7 +123,7 @@ export async function archiveImage(req) {
   store.dispatch({type: 'snap/replaceImagesModel', payload: newImages})
 }
 
-export const restoreImage = async (req) => {
+export const restoreImageController = async (req) => {
   const {stationID, date, dir} = req
   const newImages = await findOneAndUpdate(
     "Images",
@@ -135,7 +135,7 @@ export const restoreImage = async (req) => {
 
 
 
-export async function deleteImage(req) {
+export async function deleteImageController(req) {
   const {stationID, date, dir,} = req
   const newImages = await deleteMany(
     'Images',

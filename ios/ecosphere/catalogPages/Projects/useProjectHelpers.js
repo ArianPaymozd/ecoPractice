@@ -18,6 +18,7 @@ import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownA
 import { useDispatch, useSelector } from 'react-redux';
 import { selectShowDCCalendar, selectShowDCDrag, selectSelectorMode, selectUnsortedMoveData, selectUnsortedSelectBlueFrame, selectShowUnsortedArchive, openUnsortedRename, closeUnsortedRename, UnsortedRename, selectShowUnsortedRename, replaceNewUnsortedName, selectNewUnsortedName, selectOpenUnsortedSlideUp, replaceSelectedProjectLocation, selectSelectedProjectLocation, selectOpenMoveUnsortedData, selectSelectedUnsortedItemData, replaceSelectedUnsortedItemData, selectSelectedUnsortedItem, selectOpenUnsortedData, selectShowUnsorted, selectDocSort, replaceSort, selectSortedForms, selectCollapseMap, selectSortedSurveys, selectSortedResponses, choseSort, replaceForms, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, replaceResponses, selectUnsortedData, replaceUnsortedData, replaceSelectedUnsortedItem, } from '../../slices/projectRenderSlice';
 import { replaceFiltered } from '../../../slices/globalDataSlice';
+import { getStationsController } from '../../../ecosnap/LocalData/controllers/stationController';
 
 
 const useProjectHelpers = () => {
@@ -240,7 +241,8 @@ const useProjectHelpers = () => {
   }
 
   const handleGetUnsortedData = async (projectID) => {
-    const stations = await getProjectStations(projectID);
+    const {stations, images} = await getStationsController({projectID: projectID});
+    console.log("stations", stations)
     const docs = await getProjectDocs(projectID);
 
     let combinedData = [...docs, ...stations];

@@ -16,6 +16,8 @@ import * as MediaLibrary from 'expo-media-library';
 import * as FileSystem from 'expo-file-system';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../slices/globalValuesSlice';
 import { replaceImages, replaceStationData, replaceStationID } from '../../slices/globalDataSlice';
+import { updateCaptionController, updateImageController } from '../LocalData/controllers/imageController';
+import { renameStationController } from '../LocalData/controllers/stationController';
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
@@ -346,24 +348,30 @@ const useGalleryHelpers = () => {
       dispatch(replaceImages(curImages));
       return;
     }
-    let formData = new FormData();
-    formData.append('image', { uri: localUri, name: filename, type });
-    formData.append(
-      'data',
-      JSON.stringify({
-        projectID: projectID,
-        stationID: stationID,
-        date: date,
-        dir: dir,
-      })
-    );
-    await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/update-image`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: formData,
-    });
+    // let formData = new FormData();
+    // formData.append('image', { uri: localUri, name: filename, type });
+    // formData.append(
+    //   'data',
+    //   JSON.stringify({
+    //     projectID: projectID,
+    //     stationID: stationID,
+    //     date: date,
+    //     dir: dir,
+    //   })
+    // );
+    // await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/update-image`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: formData,
+    // });
+    await updateImageController({
+      projectID: projectID,
+      stationID: stationID,
+      date: date,
+      dir: dir,
+    })
   };
 
   const handleSaveCaption = async (caption, date, data) => {
@@ -388,19 +396,25 @@ const useGalleryHelpers = () => {
       dispatch(replaceImages(curImages));
       return;
     }
-    await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/caption`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        stationID: stationID,
-        date: date,
-        dir: dir,
-        caption: caption,
-      }),
-    });
+    // await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/caption`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify({
+    //     stationID: stationID,
+    //     date: date,
+    //     dir: dir,
+    //     caption: caption,
+    //   }),
+    // });
+    await updateCaptionController({
+      stationID: stationID,
+      date: date,
+      dir: dir,
+      caption: caption,
+    })
   };
 
   const handleSaveName = async () => {
@@ -425,17 +439,21 @@ const useGalleryHelpers = () => {
       dispatch(replaceStationData(newStations));
       return;
     }
-    await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/rename`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        stationID: stationID,
-        newName: newStationName,
-      }),
-    });
+    // await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/rename`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify({
+    //     stationID: stationID,
+    //     newName: newStationName,
+    //   }),
+    // });
+    await renameStationController({
+      stationID: stationID,
+      newName: newStationName,
+    })
   };
 
   const handleImageSelect = async (image) => {
@@ -451,7 +469,7 @@ const useGalleryHelpers = () => {
   };
 
   const handleSave = async () => {
-    try {
+    // try {
       if (img1 && newImage1.uri !== img1.imageLink) {
         await handleSaveImage(date1, newImage1, img1);
       }
@@ -473,11 +491,11 @@ const useGalleryHelpers = () => {
       stopEditing();
       dispatch(replacePopupMsg({ message: `Success: Station updated`, success: true }));
       dispatch(triggerPopupMsgClear());
-    } catch (err) {
-      console.log(err);
-      dispatch(replacePopupMsg({ message: `Success: Please try again`, success: false }));
-      dispatch(triggerPopupMsgClear());
-    }
+    // } catch (err) {
+    //   console.log(err);
+    //   dispatch(replacePopupMsg({ message: `Success: Please try again`, success: false }));
+    //   dispatch(triggerPopupMsgClear());
+    // }
   };
 
   const handleCancelEdit = async () => {

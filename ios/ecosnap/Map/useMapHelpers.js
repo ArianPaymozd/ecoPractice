@@ -9,6 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../slices/globalValuesSlice';
 import { replaceStationID } from '../../slices/globalDataSlice';
+import { relocateStationController } from '../LocalData/controllers/stationController';
 
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
@@ -220,27 +221,32 @@ const useMapHelpers = () => {
   }
 
   const relocateStation = async () => {
-    const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/relocate`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        lat: newLocation.lat,
-        lng: newLocation.lng,
-        stationID: selectedStation.stationID,
-      }),
-    });
-    if (data.ok) {
+    // const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/relocate`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify({
+    //     lat: newLocation.lat,
+    //     lng: newLocation.lng,
+    //     stationID: selectedStation.stationID,
+    //   }),
+    // });
+    await relocateStationController({
+      lat: newLocation.lat,
+      lng: newLocation.lng,
+      stationID: selectedStation.stationID,
+    })
+    // if (data.ok) {
       dispatch(replacePopupMsg({ message: `Success: Station relocated`, success: true }));
       dispatch(triggerPopupMsgClear());
       setMoved(false);
       await getStations(false, selectedStation.stationID);
-    } else {
-      dispatch(replacePopupMsg({ message: `Station relocation failed. Please try again`, success: false }));
-      dispatch(triggerPopupMsgClear());
-    }
+    // } else {
+    //   dispatch(replacePopupMsg({ message: `Station relocation failed. Please try again`, success: false }));
+    //   dispatch(triggerPopupMsgClear());
+    // }
   };
     
   

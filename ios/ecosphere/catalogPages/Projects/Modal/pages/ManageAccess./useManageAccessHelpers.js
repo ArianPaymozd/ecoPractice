@@ -14,6 +14,7 @@ import { getProjects } from '../../../../../helpers/fetchHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import useInfoHelpers from '../../../../../../useFetchHelpers';
+import { addUserToProjectController, getProjectUsersController, updateProjectUserController } from '../../../../../LocalData/controllers/permissionsControllers';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -79,17 +80,20 @@ const useManageAccessHelpers = () => {
   // FUNCTIONS
 
   const fillUsers = async () => {
-    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-users`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        projectID: modalProjectID,
-      }),
-    });
-    const dataJson = await data.json();
+    // const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-users`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     projectID: modalProjectID,
+    //   }),
+    // });
+    // const dataJson = await data.json();
+    const dataJson = await getProjectUsersController({
+      projectID: modalProjectID,
+    })
     const assignedUsers = dataJson.map((i) => {
       const role = roles.find((j) => j.email === i.email);
       return {
@@ -110,37 +114,48 @@ const useManageAccessHelpers = () => {
   // HANDLERS
 
   const handleUpdatePermissions = async (email, key, status) => {
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/update-user`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        key: key,
-        value: status,
-        email: email,
-        projectID: modalProjectID,
-      }),
-    });
+    // await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/update-user`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     key: key,
+    //     value: status,
+    //     email: email,
+    //     projectID: modalProjectID,
+    //   }),
+    // });
+    await updateProjectUserController({
+      key: key,
+      value: status,
+      email: email,
+      projectID: modalProjectID,
+    })
     await fillPermissionInfo();
     await fillUsers();
   };
 
 
   const handleAdd = async (email, name) => {
-    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/add-user`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        email: email,
-        name: name,
-        projectID: modalProjectID,
-      }),
-    });
+    // const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/add-user`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     email: email,
+    //     name: name,
+    //     projectID: modalProjectID,
+    //   }),
+    // });
+    await addUserToProjectController({
+      email: email,
+      name: name,
+      projectID: modalProjectID,
+    })
     await fillUsers();
   };
 

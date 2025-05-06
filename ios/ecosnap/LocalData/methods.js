@@ -44,6 +44,7 @@ export const findOneAndUpdate = async (collection, match, update) => {
       for (const key of Object.keys(update)) {
         i[key] = update[key]
       }
+      i.offlineEdited = true
       data[index] = i
       found = true
       break
@@ -66,6 +67,7 @@ export const updateMany = async (collection, match, update) => {
       for (const key of Object.keys(update)) {
         i[key] = update[key]
       }
+      i.offlineEdited = true
       newData[index] = i
       found = true
     }
@@ -84,7 +86,9 @@ export const deleteOne = async (collection, match) => {
       if (i[key] !== match[key]) matched = false
     }
     if (matched) {
-      newData.splice(index, 1)
+      i.DELETE_ME = true
+      i.offlineEdited = true
+      newData[index] = i
       found = true
       break
     }
@@ -95,16 +99,18 @@ export const deleteOne = async (collection, match) => {
 
 export const deleteMany = async (collection, match) => {
   const data = JSON.parse(await AsyncStorage.getItem(collection))
-  const newData = [...data]
+  const newData = [...data].filter(i => i !== null)
   let found = false
-  for (const index in data) {
+  for (const index in newData) {
     let matched = true
     const i = data[index]
     for (const key of Object.keys(match)) {
       if (i[key] !== match[key]) matched = false
     }
     if (matched) {
-      newData.splice(index, 1, null)
+      i.DELETE_ME = true
+      i.offlineEdited = true
+      newData[index] = i
       found = true
     }
   }

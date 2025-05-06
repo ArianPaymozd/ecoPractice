@@ -252,7 +252,7 @@ const SurveyList = ({useProjectHelpers}) => {
                       flexDirection: 'row',
                       width: isTablet 
                       ? getResponsiveTabletWidth(93) 
-                      : (survey.requiredQuestions + survey.optionalQuestions > 0 
+                      : (survey.optionalQuestions > 0 
                           ? (survey.answeredOptional / survey.optionalQuestions) * ((survey.optionalQuestions / (survey.requiredQuestions + survey.optionalQuestions)) * getResponsiveWidth(219))
                           : 0),
                       borderTopRightRadius: 9999,
@@ -451,7 +451,7 @@ const SurveyList = ({useProjectHelpers}) => {
                         flexDirection: 'row',
                         width: isTablet 
                         ? getResponsiveTabletWidth(93) 
-                        : (survey.requiredQuestions + survey.optionalQuestions > 0 
+                        : (survey.optionalQuestions > 0 
                             ? (survey.answeredOptional / survey.optionalQuestions) * ((survey.optionalQuestions / (survey.requiredQuestions + survey.optionalQuestions)) * getResponsiveWidth(219))
                             : 0),
                         borderTopRightRadius: 9999,

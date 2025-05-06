@@ -7,6 +7,9 @@ import { replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/glo
 import { useGlobalState } from "../../../../Context";
 import { replaceUnsortedData } from "../../../../slices/projectRenderSlice";
 import { archiveProjectController, deleteProjectController } from "../../../../LocalData/controllers/projectController";
+import { deleteProjectStationsController, deleteStationController, getAllArchivedItemsController, restoreStationController } from "../../../../../ecosnap/LocalData/controllers/stationController";
+import { deleteImageController, restoreImageController } from "../../../../../ecosnap/LocalData/controllers/imageController";
+import { archiveFormController, deleteAllFormsController, deleteFormController, getAllDocsArchivedItemsController } from "../../../../../ecodocs/LocalData/controllers/formControllers";
 
 
 
@@ -103,31 +106,31 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
   // HANDLERS
 
   const handleRestoreProject = async () => {
-    const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/project/archive`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        projectID: selectedProject.projectID,
-        status: false,
-      }),
-    });
+    // const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/project/archive`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     projectID: selectedProject.projectID,
+    //     status: false,
+    //   }),
+    // });
     await archiveProjectController({
       projectID: selectedProject.projectID,
       status: false,
     })
-    if (data.ok) {
+    // if (data.ok) {
       await fillProjects()
       setRestoringProject(false);
       setShowProjectOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedProject.projectName} has been restored!`, success: true }));
       dispatch(triggerPopupMsgClear());
-    } else {
-      dispatch(replacePopupMsg({ message: `Failed to restore ${selectedProject.projectName}.`, success: false }));
-      dispatch(triggerPopupMsgClear());
-    }
+    // } else {
+    //   dispatch(replacePopupMsg({ message: `Failed to restore ${selectedProject.projectName}.`, success: false }));
+    //   dispatch(triggerPopupMsgClear());
+    // }
   }
 
 
@@ -135,37 +138,38 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
     await deleteProjectController({
       projectID: selectedProject.projectID,
     })
-    const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/project`, {
-      method: 'Delete',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        projectID: selectedProject.projectID,
-      }),
-    });
-    if (data.ok) {
-      await fetch(`${Config.ECOSNAP_SERVER}/api/station/delete-project`, {
-        method: 'Delete',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          projectID: selectedProject.projectID,
-        }),
-      });
+    // const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/project`, {
+    //   method: 'Delete',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     projectID: selectedProject.projectID,
+    //   }),
+    // });
+    // if (data.ok) {
+
+      // await fetch(`${Config.ECOSNAP_SERVER}/api/station/delete-project`, {
+      //   method: 'Delete',
+      //   headers: {
+      //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      //     'Content-Type': 'application/json',
+      //   },
+      //   body: JSON.stringify({
+      //     projectID: selectedProject.projectID,
+      //   }),
+      // });
       await handleDeleteAssociatedRequests(selectedProject.projectID);
       await fillProjects()
       setDeletingProject(false);
       setShowProjectOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedProject.projectName} has been deleted!`, success: true }));
       dispatch(triggerPopupMsgClear());
-    } else {
-      dispatch(replacePopupMsg({ message: `Failed to delete ${selectedProject.projectName}.`, success: false }));
-      dispatch(triggerPopupMsgClear());
-    }
+    // } else {
+    //   dispatch(replacePopupMsg({ message: `Failed to delete ${selectedProject.projectName}.`, success: false }));
+    //   dispatch(triggerPopupMsgClear());
+    // }
   }
 
 
@@ -173,28 +177,32 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
   const handleRestoreSnapItem = async () => {
     let data
     if (selectedSnapItem.type === "Individual Photo") {
-      data = await fetch(`${Config.ECOSNAP_SERVER}/api/image/restore`, {
-        method: 'POST',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(selectedSnapItem),
-      });
+      // data = await fetch(`${Config.ECOSNAP_SERVER}/api/image/restore`, {
+      //   method: 'POST',
+      //   headers: {
+      //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      //     'Content-Type': 'application/json',
+      //   },
+      //   body: JSON.stringify(selectedSnapItem),
+      // });
+      await restoreImageController(selectedSnapItem)
     }
     if (selectedSnapItem.type === "Photo Station") {
-      data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/restore`, {
-        method: 'POST',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          stationID: selectedSnapItem.stationID,
-        }),
-      });
+      // data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/restore`, {
+      //   method: 'POST',
+      //   headers: {
+      //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      //     'Content-Type': 'application/json',
+      //   },
+      //   body: JSON.stringify({
+      //     stationID: selectedSnapItem.stationID,
+      //   }),
+      // });
+      await restoreStationController({
+        stationID: selectedSnapItem.stationID,
+      })
     }
-    if (data.ok) {
+    // if (data.ok) {
       await handleDeleteAssociatedRequests(selectedSnapItem.stationID);
       await handleGetSnapInfo()
       const projectID = returnUnsorted().projectID
@@ -203,36 +211,43 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
       setShowSnapOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedSnapItem.type} has been restored!`, success: true }));
       dispatch(triggerPopupMsgClear());
-    } else {
-      dispatch(replacePopupMsg({ message: `Failed to restore ${selectedSnapItem.type}.`, success: false }));
-      dispatch(triggerPopupMsgClear());
-    }
+    // } else {
+    //   dispatch(replacePopupMsg({ message: `Failed to restore ${selectedSnapItem.type}.`, success: false }));
+    //   dispatch(triggerPopupMsgClear());
+    // }
   }
 
 
   const handleDeleteSnapItem = async () => {
     let data
     if (selectedSnapItem.type === "Individual Photo") {
-      data = await fetch(`${Config.ECOSNAP_SERVER}/api/image/delete`, {
-        method: 'POST',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({...selectedSnapItem, deleteAWS: true}),
-      });
+      // data = await fetch(`${Config.ECOSNAP_SERVER}/api/image/delete`, {
+      //   method: 'POST',
+      //   headers: {
+      //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      //     'Content-Type': 'application/json',
+      //   },
+      //   body: JSON.stringify({...selectedSnapItem, deleteAWS: true}),
+      // });
+      await deleteImageController({
+        ...selectedSnapItem,
+        deleteAWS: true,
+      })
     }
     if (selectedSnapItem.type === "Photo Station") {
-      data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/delete`, {
-        method: 'POST',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          stationID: selectedSnapItem.stationID,
-        }),
-      });
+      // data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/delete`, {
+      //   method: 'POST',
+      //   headers: {
+      //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      //     'Content-Type': 'application/json',
+      //   },
+      //   body: JSON.stringify({
+      //     stationID: selectedSnapItem.stationID,
+      //   }),
+      // });
+      await deleteStationController({
+        stationID: selectedSnapItem.stationID,
+      })
     }
     if (data.ok) {
       await handleGetSnapInfo()
@@ -249,48 +264,58 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
   const handleGetSnapInfo = async () => {
     const projectIDs = projects.filter(project => project.archived !== true).map((project) => project.projectID);  
 
-    const data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-archived-items`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        projects: projectIDs,
-      }),
-    });
-    const newSnapItems = await data.json();
-    setSnapItems(newSnapItems);
+    // const data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-archived-items`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     projects: projectIDs,
+    //   }),
+    // });
+    // const newSnapItems = await data.json();
+    const newSnapItems = await getAllArchivedItemsController({
+      projects: projectIDs,
+    })
+    setSnapItems(newSnapItems.filter(item => item.DELETE_ME !== true));
   }
 
   const handleGetDocsInfo = async () => {
     const projectIDs = projects.filter(project => project.archived !== true).map((project) => project.projectID);
-    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get-archived`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        projectIDs: projectIDs,
-      }),
-    });
-    const newDocItems = await data.json();
-    setDocItems(newDocItems);
+    // const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get-archived`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     projectIDs: projectIDs,
+    //   }),
+    // });
+    // const newDocItems = await data.json();
+    const newDocItems = await getAllDocsArchivedItemsController({
+      projectIDs: projectIDs,
+    })
+    setDocItems(newDocItems.filter(item => item.DELETE_ME !== true));
   }
 
   const handleRestoreDocItem = async () => {
-    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        formID: selectedDocItem.formID,
-        status: false,
-      }),
-    });
+    // const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     formID: selectedDocItem.formID,
+    //     status: false,
+    //   }),
+    // });
+    await archiveFormController({
+      formID: selectedDocItem.formID,
+      status: false,
+    })
 
     if (data.ok) {
       await handleGetDocsInfo()
@@ -309,16 +334,19 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
   const handleDeleteAllDocItems = async () => {
     const projectIDs = projects.filter(project => project.archived !== true).map((project) => project.projectID);
 
-    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/delete-all`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        projectID: projectIDs,
-      }),
-    });
+    // const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/delete-all`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     projectID: projectIDs,
+    //   }),
+    // });
+    await deleteAllFormsController({
+      projectID: projectIDs,
+    })
 
     if (data.ok) {
       await handleDeleteAssociatedRequests(selectedDocItem.formID);
@@ -334,16 +362,19 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
   }
 
   const handleDeleteDocItem = async () => {
-    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/delete`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        formID: selectedDocItem.formID,
-      }),
-    });
+    // const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/delete`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     formID: selectedDocItem.formID,
+    //   }),
+    // });
+    await deleteFormController({
+      formID: selectedDocItem.formID,
+    })
 
     if (data.ok) {
       await handleDeleteAssociatedRequests(selectedDocItem.formID);

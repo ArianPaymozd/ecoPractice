@@ -47,6 +47,8 @@ import { useDispatch } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../../slices/globalValuesSlice';
 import { replaceFiltered, replaceProjectID, replaceProjects } from '../../../../slices/globalDataSlice';
 import { updateProjectController } from '../../../LocalData/controllers/projectController';
+import { assignUnsortedStationController } from '../../../../ecosnap/LocalData/controllers/stationController';
+import { moveFormController } from '../../../../ecodocs/LocalData/controllers/formControllers';
 
 
 
@@ -120,6 +122,8 @@ const useModalHelpers = (useCatalogHelpers) => {
   const [renameProjectError, setRenameProjectError] = useState(false);
   const [newProjectNumberError, setNewProjectNumberError] = useState(false);
   const [renameStationError, setRenameStationError] = useState(false);
+  const [movingAsset, setMovingAsset] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
       
   
       
@@ -251,6 +255,27 @@ const useModalHelpers = (useCatalogHelpers) => {
     setNewNumber('');
   };
 
+  const handleMoveAsset = async (id) => {
+    const newProject = projects.find((proj) => proj.projectID === id);
+    if (app === "ecosnap") {
+      await assignUnsortedStationController({
+        projectID: newProject.projectID,
+        stationID: modalProjectID,
+        projectName: newProject.projectName,
+      })
+    }
+    if (app === "ecodocs") {
+      await moveFormController({
+        formID: modalProjectID,
+        projectID: newProject.projectID,
+        projectName: newProject.projectName,
+      })
+    }
+
+    await getProjectStations(projectID);
+    await getProjectDocs(projectID);
+  }
+
   const handleSelectedProject = async (modalProjectID) => {
     dispatch(replaceProjectID(modalProjectID));
     // await getProjectAAs(modalProjectID);
@@ -288,18 +313,18 @@ const useModalHelpers = (useCatalogHelpers) => {
   const handleEditProject = async () => {
     try {
       if (newName !== selected.projectName) {
-        await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
-          method: 'PUT',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            projectID: modalProjectID,
-            key: "projectName",
-            value: newName,
-          }),
-        });
+        // await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+        //   method: 'PUT',
+        //   headers: {
+        //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        //     'Content-Type': 'application/json',
+        //   },
+        //   body: JSON.stringify({
+        //     projectID: modalProjectID,
+        //     key: "projectName",
+        //     value: newName,
+        //   }),
+        // });
         await updateProjectController({
           projectID: modalProjectID,
           key: "projectName",
@@ -307,18 +332,18 @@ const useModalHelpers = (useCatalogHelpers) => {
         })
       }
       if (newClient !== selected.projectClient) {
-        await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
-          method: 'PUT',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            projectID: modalProjectID,
-            key: "projectClient",
-            value: newClient,
-          }),
-        });
+        // await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+        //   method: 'PUT',
+        //   headers: {
+        //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        //     'Content-Type': 'application/json',
+        //   },
+        //   body: JSON.stringify({
+        //     projectID: modalProjectID,
+        //     key: "projectClient",
+        //     value: newClient,
+        //   }),
+        // });
         await updateProjectController({
           projectID: modalProjectID,
           key: "projectClient",
@@ -326,18 +351,18 @@ const useModalHelpers = (useCatalogHelpers) => {
         })
       }
       if (parseInt(newNumber) !== parseInt(selected.projectNumber)) {
-        await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
-          method: 'PUT',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            projectID: modalProjectID,
-            key: "projectNumber",
-            value: newNumber,
-          }),
-        });
+        // await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+        //   method: 'PUT',
+        //   headers: {
+        //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        //     'Content-Type': 'application/json',
+        //   },
+        //   body: JSON.stringify({
+        //     projectID: modalProjectID,
+        //     key: "projectNumber",
+        //     value: newNumber,
+        //   }),
+        // });
         await updateProjectController({
           projectID: modalProjectID,
           key: "projectNumber",
@@ -626,6 +651,8 @@ const styles = StyleSheet.create({
     renameProjectError, setRenameProjectError,
     newProjectNumberError, setNewProjectNumberError,
     renameStationError, setRenameStationError,
+    movingAsset, setMovingAsset,
+    selectedProject, setSelectedProject,
 
 
     names,
@@ -646,6 +673,7 @@ const styles = StyleSheet.create({
     handleFavoriteProject,
     handleSubmit,
     handleDelete,
+    handleMoveAsset,
 
 
 
